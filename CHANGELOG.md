@@ -9,12 +9,16 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.0-rc.4] - 2026-12-24
+
+A new look, in three styles to choose from.
+
 ### Added
 - A second style, Mosaic: notes as cards in two or more columns, in the color of their folder and with the progress of their checklists. Pick it in Settings › Appearance › Style; it is kept in the encrypted backup too.
 - A third style, Poster: the folder name in very large type, pinned notes as a row of big cards, and menu, search and sort in a bar at the bottom.
 
 ### Changed
-- New look, based on Material 3 Expressive: notes and folders in joined rows, a badge with its own shape and color for each folder, a floating formatting bar with icons, larger titles and springier motion. Everything stays where it was.
+- New look, based on Material 3 Expressive: notes and folders in joined rows, a badge with its own shape and color for each folder, a floating formatting bar with icons, larger titles and springier motion. In this style, Segmented, everything stays where it was.
 - With wallpaper colors turned off, the app is blue throughout instead of blue on Material's purple.
 
 ## [0.1.0-rc.3] - 2026-10-20
