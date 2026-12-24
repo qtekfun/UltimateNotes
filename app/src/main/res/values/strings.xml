@@ -71,6 +71,11 @@
     <string name="note_unfavorite">Remove from favorites</string>
     <string name="note_is_favorite">Favorite note</string>
     <string name="note_delete">Delete</string>
+    <string name="task_progress">%1$d/%2$d</string>
+    <plurals name="task_progress_spoken">
+        <item quantity="one">%1$d of %2$d task done</item>
+        <item quantity="other">%1$d of %2$d tasks done</item>
+    </plurals>
     <string name="list_empty_hint">Tap the pencil to write one.</string>
     <string name="list_empty_favorites">No favorite notes yet.</string>
     <string name="list_empty_favorites_hint">Swipe a note to the right to add it here.</string>

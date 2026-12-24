@@ -70,6 +70,11 @@
     <string name="note_unfavorite">Quitar de favoritas</string>
     <string name="note_is_favorite">Nota favorita</string>
     <string name="note_delete">Borrar</string>
+    <string name="task_progress">%1$d/%2$d</string>
+    <plurals name="task_progress_spoken">
+        <item quantity="one">%1$d de %2$d tarea hecha</item>
+        <item quantity="other">%1$d de %2$d tareas hechas</item>
+    </plurals>
     <string name="list_empty_hint">Toca el lápiz para escribir una.</string>
     <string name="list_empty_favorites">Aún no hay notas favoritas.</string>
     <string name="list_empty_favorites_hint">Desliza una nota hacia la derecha para añadirla aquí.</string>
