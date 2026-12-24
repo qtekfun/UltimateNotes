@@ -8,6 +8,7 @@ import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.result.ResolvedComponentResult
 import org.gradle.api.artifacts.result.ResolvedDependencyResult
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 plugins {
     alias(libs.plugins.android.application)
@@ -125,6 +126,9 @@ android {
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
+        // Kover 0.9.11 counts the unreachable branch that language 2.5 adds to every exhaustive
+        // `when` as missed (Kotlin/kotlinx-kover#845), and Hilt 2.61 cannot read 2.5 metadata.
+        languageVersion.set(KotlinVersion.KOTLIN_2_4)
         allWarningsAsErrors.set(true)
     }
 }
@@ -143,13 +147,6 @@ detekt {
 tasks.withType<Detekt>().configureEach {
     // Match the project bytecode level; detekt defaults to the JDK running Gradle.
     jvmTarget = "17"
-}
-
-// Hilt 2.61 brings a metadata reader that stops at Kotlin 2.4. Processors only: not in the APK.
-configurations.configureEach {
-    if (name.startsWith("ksp") || name.startsWith("hiltAnnotationProcessor")) {
-        resolutionStrategy.force(libs.kotlin.metadata.jvm)
-    }
 }
 
 ktlint {
