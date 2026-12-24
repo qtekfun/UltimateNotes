@@ -65,6 +65,11 @@ Recordatorios/notificaciones, etiquetas propias, colores de nota, adjuntos e im�
 ## 7. Pantallas
 - **Onboarding/Login**: URL del servidor → Login Flow v2.
 - **Layout general (calco de Apple Notes, iOS 26)**: barra superior con **menú hamburguesa a la izquierda** (donde Apple pone "Editar") que abre el cajón de carpetas, título de la carpeta actual y acciones a la derecha (selección múltiple, ordenar, más). **Barra de búsqueda inferior** flotante tipo cápsula, siempre visible sobre la lista, con botón de **nota nueva** a su derecha (como Apple). Al enfocar la búsqueda se expande a la pantalla de resultados; el teclado la mantiene pegada encima. Respetar insets (gestos/navegación) y alcance con una mano. Títulos grandes que colapsan al hacer scroll.
+- **Estilo visual (Material 3 Expressive)** (`docs/decisions/0014-estilos-expressive.md`): tres estilos, elegibles en Ajustes › Apariencia cuando haya más de uno. Comparten datos, lógica, tema (claro/oscuro/AMOLED, colores del fondo) y las pantallas de búsqueda, ajustes y login; cambian la lista, las carpetas y el editor.
+  - **Segmentado** (DEFECTO): el layout general de arriba, con filas agrupadas en bloques, insignia con forma y color por carpeta y barra de formato flotante.
+  - **Mosaico**: tarjetas a dos columnas con el color de su carpeta y el progreso de las checklists.
+  - **Cartel**: título gigante, fijadas en carrusel y barra inferior con menú, búsqueda y orden (única excepción al menú arriba a la izquierda).
+  - La forma y el color de una carpeta se derivan de su nombre; no se guardan (la API no puede).
 - **Carpetas (cajón lateral)**: árbol de categorías con contador, "Todas", "Favoritas", "Sin carpeta", y ajustes al pie.
 - **Lista de notas**: secciones *Fijadas*, *Hoy*, *Ayer*, *Últimos 7 días*, *Últimos 30 días*, mes/año. Fila: título guardado, previsualización de 1-2 líneas (el cuerpo sin su primera línea solo cuando esa línea coincide con el título —tolerando el saneado del servidor—; si no, el cuerpo entero), fecha, carpeta. Acciones por swipe (favorito, borrar). Orden por modificación (DEFECTO; configurable: título, fecha).
 - **Editor**: campo de título (§6) y cuerpo, barra de formato, menú (favorita, mover a carpeta, exportar, borrar).
