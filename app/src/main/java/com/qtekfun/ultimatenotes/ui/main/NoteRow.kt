@@ -20,9 +20,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -57,9 +59,6 @@ internal fun NoteRow(
     shapes: ListItemShapes,
     actions: ListActions
 ) {
-    val favoriteLabel =
-        stringResource(if (note.favorite) R.string.note_unfavorite else R.string.note_favorite)
-    val deleteLabel = stringResource(R.string.note_delete)
     val colors = MaterialTheme.colorScheme
     val toggle = { actions.onToggleSelected(note.localId) }
     SegmentedListItem(
@@ -68,19 +67,10 @@ internal fun NoteRow(
         shapes = shapes,
         modifier = Modifier
             .heightIn(min = ROW_MIN_HEIGHT)
-            .semantics(mergeDescendants = true) {
-                selected = display.selected
-                customActions = listOf(
-                    CustomAccessibilityAction(favoriteLabel) {
-                        actions.onToggleFavorite(note)
-                        true
-                    },
-                    CustomAccessibilityAction(deleteLabel) {
-                        actions.onDelete(note)
-                        true
-                    }
-                )
-            },
+            .semantics(
+                mergeDescendants = true,
+                properties = noteSemantics(note, display.selected, actions)
+            ),
         colors = ListItemDefaults.segmentedColors(
             containerColor = if (display.selected) colors.secondaryContainer else colors.groupedItem
         ),
@@ -101,6 +91,31 @@ internal fun NoteRow(
     }
 }
 
+/** Selection state and the favorite and delete actions, the same in every style. */
+@Composable
+internal fun noteSemantics(
+    note: NoteListItem,
+    isSelected: Boolean,
+    actions: ListActions
+): SemanticsPropertyReceiver.() -> Unit {
+    val favoriteLabel =
+        stringResource(if (note.favorite) R.string.note_unfavorite else R.string.note_favorite)
+    val deleteLabel = stringResource(R.string.note_delete)
+    return {
+        selected = isSelected
+        customActions = listOf(
+            CustomAccessibilityAction(favoriteLabel) {
+                actions.onToggleFavorite(note)
+                true
+            },
+            CustomAccessibilityAction(deleteLabel) {
+                actions.onDelete(note)
+                true
+            }
+        )
+    }
+}
+
 /** The checkbox while picking, else the folder's badge where notes of several folders mix. */
 private fun leadingContent(note: NoteListItem, display: RowDisplay): (@Composable () -> Unit)? =
     when {
@@ -116,12 +131,12 @@ private fun leadingContent(note: NoteListItem, display: RowDisplay): (@Composabl
     }
 
 @Composable
-private fun FavoriteMark() {
+internal fun FavoriteMark(tint: Color = MaterialTheme.colorScheme.primary) {
     Icon(
         Icons.Default.Favorite,
         contentDescription = stringResource(R.string.note_is_favorite),
         modifier = Modifier.size(ICON_SIZE),
-        tint = MaterialTheme.colorScheme.primary
+        tint = tint
     )
 }
 
