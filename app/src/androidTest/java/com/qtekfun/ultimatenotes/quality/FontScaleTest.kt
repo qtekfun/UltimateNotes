@@ -176,8 +176,11 @@ class FontScaleTest : DeviceTestBase() {
         assertTrue("settings has no controls", count > MIN_SETTINGS_CONTROLS)
         for (index in 0 until count) {
             val control: SemanticsNodeInteraction = clickable[index]
-            // The top bar's back button is not inside the scrolling column.
-            runCatching { control.performScrollTo() }
+            try {
+                control.performScrollTo()
+            } catch (_: AssertionError) {
+                // The top bar's back button is not inside the scrolling column.
+            }
             control.assertIsDisplayed()
         }
         shoot("${tag}_7_settings_bottom")
