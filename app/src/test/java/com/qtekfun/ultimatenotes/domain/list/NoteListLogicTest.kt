@@ -4,6 +4,7 @@
 package com.qtekfun.ultimatenotes.domain.list
 
 import com.qtekfun.ultimatenotes.data.local.entity.NoteEntity
+import com.qtekfun.ultimatenotes.domain.checklist.TaskProgress
 import com.qtekfun.ultimatenotes.domain.folder.FolderSelection
 import java.time.Clock
 import java.time.Instant
@@ -11,6 +12,7 @@ import java.time.LocalDateTime
 import java.time.YearMonth
 import java.time.ZoneId
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 
 class NoteListLogicTest {
@@ -73,6 +75,19 @@ class NoteListLogicTest {
             "",
             NoteEntity(localId = 1, title = "From server", content = "").toListItem().preview
         )
+    }
+
+    @Test
+    fun `the row counts the checklist of the whole note, beyond the preview`() {
+        val content = "- [x] first\n" + "filler line\n".repeat(100) + "- [ ] last"
+        val entity = NoteEntity(localId = 1, title = "Long", content = content)
+        assertEquals(TaskProgress(done = 1, total = 2), entity.toListItem().tasks)
+    }
+
+    @Test
+    fun `a note without a checklist has no task progress`() {
+        val entity = NoteEntity(localId = 1, title = "Plain", content = "- milk\n- eggs")
+        assertNull(entity.toListItem().tasks)
     }
 
     // --- folder filtering ---------------------------------------------------------------------

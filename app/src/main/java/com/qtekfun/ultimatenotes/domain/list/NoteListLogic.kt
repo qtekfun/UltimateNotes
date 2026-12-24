@@ -4,6 +4,7 @@
 package com.qtekfun.ultimatenotes.domain.list
 
 import com.qtekfun.ultimatenotes.data.local.entity.NoteEntity
+import com.qtekfun.ultimatenotes.domain.checklist.ChecklistParser
 import com.qtekfun.ultimatenotes.domain.folder.FolderSelection
 import com.qtekfun.ultimatenotes.domain.markdown.NoteSummary
 import java.time.Clock
@@ -22,7 +23,9 @@ fun NoteEntity.toListItem(): NoteListItem = NoteListItem(
     preview = NoteSummary.preview(content, title, PREVIEW_LENGTH),
     category = category,
     favorite = favorite,
-    modified = Instant.ofEpochSecond(modified)
+    modified = Instant.ofEpochSecond(modified),
+    // The whole content, not the preview: items further down count too.
+    tasks = ChecklistParser.progress(content)
 )
 
 /** Whether the note is listed under [selection]; a folder includes its subfolders. */
