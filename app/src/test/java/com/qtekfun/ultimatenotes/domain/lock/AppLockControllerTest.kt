@@ -188,7 +188,7 @@ class AppLockControllerTest {
     fun `the prompt can run again after it failed with an exception`() = runTest {
         enable()
         val controller = controller()
-        runCatching { controller.authenticate { error("boom") } }
+        assertTrue(runCatching { controller.authenticate { error("boom") } }.isFailure)
         assertEquals(AuthResult.Success, controller.authenticate(prompt(AuthResult.Success)))
         assertFalse(controller.locked.value)
     }
