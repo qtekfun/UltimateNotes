@@ -74,6 +74,7 @@ import com.qtekfun.ultimatenotes.ui.search.SearchActions
 import com.qtekfun.ultimatenotes.ui.search.SearchScreen
 import com.qtekfun.ultimatenotes.ui.search.SearchViewModel
 import com.qtekfun.ultimatenotes.ui.theme.UltimateNotesTheme
+import com.qtekfun.ultimatenotes.ui.theme.groupedBackground
 import kotlinx.coroutines.launch
 
 /** The main screen: folder drawer, large title, note list and the floating search bar. */
@@ -146,6 +147,7 @@ fun MainContent(
     var moving by rememberSaveable { mutableStateOf(false) }
     UndoSnackbar(state.pendingDeletion, snackbar, actions.onUndoDelete)
     BackHandler(enabled = state.selecting, onBack = actions.onClearSelection)
+    val openDrawer: () -> Unit = { scope.launch { drawerState.open() } }
     ModalNavigationDrawer(
         drawerState = drawerState,
         modifier = modifier,
@@ -169,24 +171,16 @@ fun MainContent(
         Box(Modifier.fillMaxSize()) {
             Scaffold(
                 modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+                containerColor = MaterialTheme.colorScheme.groupedBackground,
                 topBar = {
-                    MainTopBar(
-                        state = state,
-                        actions = actions,
-                        onOpenDrawer = { scope.launch { drawerState.open() } },
-                        onMove = { moving = true },
-                        scrollBehavior = scrollBehavior
-                    )
+                    StyledTopBar(state, actions, openDrawer, { moving = true }, scrollBehavior)
                 }
             ) { padding ->
                 NoteList(state, actions, contentPadding = padding.withFloatingBar())
             }
             if (!state.selecting) {
-                FloatingSearchBar(
-                    onNewNote = onNewNote,
-                    onSearch = onSearch,
-                    modifier = Modifier.align(Alignment.BottomCenter)
-                )
+                val bottom = Modifier.align(Alignment.BottomCenter)
+                StyledBottomBar(state, actions, onNewNote, onSearch, openDrawer, bottom)
             }
             UndoHost(snackbar, state.selecting, Modifier.align(Alignment.BottomCenter))
         }

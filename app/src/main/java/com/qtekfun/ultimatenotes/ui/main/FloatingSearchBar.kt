@@ -18,7 +18,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -34,8 +35,12 @@ import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatenotes.R
 import com.qtekfun.ultimatenotes.ui.theme.UltimateNotesTheme
 
+private val BAR_HEIGHT = 64.dp
+private val NEW_NOTE_WIDTH = 72.dp
+private val ELEVATION = 3.dp
+
 /** Height of the bar plus its margins: the list keeps this much free at the bottom. */
-val FloatingSearchBarHeight = 56.dp + 16.dp * 2
+val FloatingSearchBarHeight = BAR_HEIGHT + 16.dp * 2
 
 /**
  * The Apple Notes bottom bar (SPEC §7): a search capsule with the new-note button at its right.
@@ -66,29 +71,34 @@ fun FloatingSearchBar(
             onClick = onSearch,
             modifier = Modifier
                 .weight(1f)
-                .heightIn(min = 56.dp)
+                .heightIn(min = BAR_HEIGHT)
                 .semantics { contentDescription = searchLabel },
             shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh
+            color = MaterialTheme.colorScheme.primaryContainer,
+            shadowElevation = ELEVATION
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp),
+                modifier = Modifier.padding(horizontal = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
                     Icons.Default.Search,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    contentDescription = null
                 )
                 Text(
                     stringResource(R.string.search_placeholder),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = MaterialTheme.typography.bodyLargeEmphasized
                 )
             }
         }
-        FilledIconButton(onClick = onNewNote, modifier = Modifier.size(56.dp)) {
+        FloatingActionButton(
+            onClick = onNewNote,
+            modifier = Modifier.size(width = NEW_NOTE_WIDTH, height = BAR_HEIGHT),
+            shape = MaterialTheme.shapes.largeIncreased,
+            containerColor = MaterialTheme.colorScheme.primary,
+            elevation = FloatingActionButtonDefaults.elevation(ELEVATION)
+        ) {
             Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.note_new))
         }
     }

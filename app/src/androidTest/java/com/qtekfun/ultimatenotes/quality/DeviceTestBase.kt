@@ -21,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.work.testing.WorkManagerTestInitHelper
@@ -82,11 +83,8 @@ abstract class DeviceTestBase {
     @After
     fun tearDownBase() {
         // A requested orientation outlives the test unless it is released.
-        runCatching {
-            val current = activity()
-            instrumentation.runOnMainSync {
-                current.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-            }
+        scenario?.takeIf { it.state != Lifecycle.State.DESTROYED }?.onActivity {
+            it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
         }
         scenario?.close()
     }

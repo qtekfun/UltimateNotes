@@ -50,6 +50,9 @@
     <string name="theme_system">Predeterminado del sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="settings_style">Estilo</string>
+    <string name="style_segmented">Segmentado</string>
+    <string name="style_mosaic">Mosaico</string>
     <string name="settings_amoled">Negro puro</string>
     <string name="settings_amoled_hint">Fondos negros en modo oscuro, para pantallas OLED.</string>
     <string name="settings_dynamic_color">Colores del fondo de pantalla</string>
@@ -70,9 +73,16 @@
     <string name="note_unfavorite">Quitar de favoritas</string>
     <string name="note_is_favorite">Nota favorita</string>
     <string name="note_delete">Borrar</string>
+    <string name="task_progress">%1$d/%2$d</string>
+    <plurals name="task_progress_spoken">
+        <item quantity="one">%1$d de %2$d tarea hecha</item>
+        <item quantity="many">%1$d de %2$d tareas hechas</item>
+        <item quantity="other">%1$d de %2$d tareas hechas</item>
+    </plurals>
     <string name="list_empty_hint">Toca el lápiz para escribir una.</string>
     <string name="list_empty_favorites">Aún no hay notas favoritas.</string>
     <string name="list_empty_favorites_hint">Desliza una nota hacia la derecha para añadirla aquí.</string>
+    <string name="list_empty_favorites_hint_hold">Mantén pulsada una nota y toca el corazón para añadirla aquí.</string>
     <string name="list_empty_folder">Esta carpeta aún no tiene notas.</string>
     <string name="list_more">Más opciones</string>
     <string name="list_sort_by">Ordenar por</string>
@@ -192,4 +202,12 @@
     <string name="local_network_allow">Permitir</string>
     <string name="local_network_open_settings">Abrir Ajustes</string>
     <string name="local_network_not_now">Ahora no</string>
+
+    <!-- Poster style -->
+    <string name="style_poster">Cartel</string>
+    <plurals name="poster_note_count">
+        <item quantity="one">%d nota</item>
+        <item quantity="many">%d notas</item>
+        <item quantity="other">%d notas</item>
+    </plurals>
 </resources>

@@ -74,6 +74,32 @@ class ChecklistParserTest {
     }
 
     @Test
+    fun `progress is null without checklist items`() {
+        assertNull(ChecklistParser.progress(""))
+        assertNull(ChecklistParser.progress("title\n- a\n1. b"))
+        // Brackets that are not boxes of a list item.
+        assertNull(ChecklistParser.progress("[ ] a\n- [link](url)\nsee [x]"))
+    }
+
+    @Test
+    fun `progress counts ticked and all items`() {
+        assertEquals(
+            TaskProgress(done = 2, total = 3),
+            ChecklistParser.progress("Shop\n- [x] milk\n- [ ] eggs\ntext\n* [X] bread")
+        )
+        assertEquals(TaskProgress(0, 1), ChecklistParser.progress("- [ ] a"))
+        assertEquals(TaskProgress(2, 2), ChecklistParser.progress("- [x] a\n+ [x] b\n"))
+    }
+
+    @Test
+    fun `progress reads CRLF, CR and quoted lines`() {
+        assertEquals(
+            TaskProgress(2, 4),
+            ChecklistParser.progress("- [x] a\r\n- [ ] b\r> - [x] c\r\n  > > - [ ] d")
+        )
+    }
+
+    @Test
     fun `toggle flips the box and changes exactly one character`() {
         assertEquals("- [x] milk", ChecklistParser.toggleAtOffset("- [ ] milk", 0))
         assertEquals("- [ ] milk", ChecklistParser.toggleAtOffset("- [x] milk", 5))

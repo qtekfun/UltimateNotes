@@ -12,6 +12,7 @@ import com.qtekfun.ultimatenotes.data.settings.SettingsRepository
 import com.qtekfun.ultimatenotes.data.settings.SyncInterval
 import com.qtekfun.ultimatenotes.data.settings.SyncNetwork
 import com.qtekfun.ultimatenotes.data.settings.ThemeMode
+import com.qtekfun.ultimatenotes.data.settings.UiStyle
 import com.qtekfun.ultimatenotes.domain.auth.Logout
 import com.qtekfun.ultimatenotes.domain.list.NoteSortOrder
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -50,6 +51,8 @@ class SettingsViewModel @Inject constructor(
     fun setAmoled(on: Boolean) = repository.setAmoled(on)
 
     fun setDynamicColor(on: Boolean) = repository.setDynamicColor(on)
+
+    fun setUiStyle(style: UiStyle) = repository.setUiStyle(style)
 
     fun setSortOrder(order: NoteSortOrder) = repository.setSortOrder(order)
     fun setSyncInterval(interval: SyncInterval) = repository.setSyncInterval(interval)

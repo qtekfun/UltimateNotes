@@ -30,6 +30,23 @@ object ChecklistParser {
     fun parse(text: String): List<ChecklistItem> =
         lineStarts(text).mapNotNull { parseAt(text, it) }.toList()
 
+    /**
+     * How many of the items of [text] are ticked, or null if it has none. Lexical like [parse],
+     * but without building the list, as the note list asks it for every note.
+     */
+    fun progress(text: String): TaskProgress? {
+        // Most notes have no box at all: skip walking their lines.
+        if ('[' !in text) return null
+        var done = 0
+        var total = 0
+        for (start in lineStarts(text)) {
+            val item = parseAt(text, start) ?: continue
+            total++
+            if (item.checked) done++
+        }
+        return if (total == 0) null else TaskProgress(done, total)
+    }
+
     /** Toggles the checklist on line number [line] (0-based); null if that line is not one. */
     fun toggleLine(text: String, line: Int): String? {
         require(line >= 0) { "Line out of bounds" }

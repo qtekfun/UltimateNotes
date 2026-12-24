@@ -6,12 +6,11 @@ package com.qtekfun.ultimatenotes.ui.theme
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -19,18 +18,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.qtekfun.ultimatenotes.data.settings.ThemeMode
-
-internal val LightColors = lightColorScheme(
-    primary = Blue40,
-    secondary = Orange40,
-    tertiary = Red40
-)
-
-internal val DarkColors = darkColorScheme(
-    primary = Blue80,
-    secondary = Orange80,
-    tertiary = Red80
-)
 
 /**
  * The color scheme for [options]. [dynamicLight] and [dynamicDark] are the wallpaper colors
@@ -66,7 +53,7 @@ internal fun ColorScheme.toAmoled() = copy(
     surfaceBright = AmoledHighest
 )
 
-/** Material 3 theme: wallpaper colors where the system provides them, dark and AMOLED options. */
+/** Material 3 Expressive theme: springy motion, wallpaper colors, dark and AMOLED options. */
 @Composable
 fun UltimateNotesTheme(options: ThemeOptions = ThemeOptions(), content: @Composable () -> Unit) {
     val context = LocalContext.current
@@ -77,7 +64,9 @@ fun UltimateNotesTheme(options: ThemeOptions = ThemeOptions(), content: @Composa
         dynamicDark = dynamicDarkColorScheme(context)
     )
     SystemBarIcons(light = colorScheme.background.luminance() > LIGHT_BACKGROUND)
-    MaterialTheme(colorScheme = colorScheme, content = content)
+    CompositionLocalProvider(LocalUiStyle provides options.style) {
+        MaterialExpressiveTheme(colorScheme = colorScheme, content = content)
+    }
 }
 
 /**

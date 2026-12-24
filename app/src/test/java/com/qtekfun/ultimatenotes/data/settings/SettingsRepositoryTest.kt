@@ -81,6 +81,24 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun `the style defaults to segmented and is stored`() = runTest {
+        repository.settings.test {
+            assertEquals(UiStyle.SEGMENTED, awaitItem().uiStyle)
+            repository.setUiStyle(UiStyle.MOSAIC)
+            assertEquals(UiStyle.MOSAIC, awaitItem().uiStyle)
+        }
+        assertEquals(UiStyle.MOSAIC, SettingsRepository(preferences).current.uiStyle)
+    }
+
+    @Test
+    fun `an unknown stored style falls back to segmented`() = runTest {
+        preferences.values["ui_style"] = "BRUTALIST"
+        repository.settings.test {
+            assertEquals(UiStyle.SEGMENTED, awaitItem().uiStyle)
+        }
+    }
+
+    @Test
     fun `an unknown stored theme falls back to the system`() = runTest {
         preferences.values["theme"] = "SEPIA"
         repository.settings.test {

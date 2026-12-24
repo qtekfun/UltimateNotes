@@ -5,7 +5,7 @@ package com.qtekfun.ultimatenotes.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Fallback palette for devices without dynamic color (Android 11 and below).
+// Fallback palette, for when the wallpaper colors are turned off: blue, with orange accents.
 internal val Blue40 = Color(0xFF0B63CE)
 internal val Blue80 = Color(0xFFA8C8FF)
 internal val Orange40 = Color(0xFF9A4600)

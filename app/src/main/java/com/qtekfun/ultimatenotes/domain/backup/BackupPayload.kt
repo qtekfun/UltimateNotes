@@ -6,6 +6,7 @@ package com.qtekfun.ultimatenotes.domain.backup
 import com.qtekfun.ultimatenotes.data.settings.SyncInterval
 import com.qtekfun.ultimatenotes.data.settings.SyncNetwork
 import com.qtekfun.ultimatenotes.data.settings.ThemeMode
+import com.qtekfun.ultimatenotes.data.settings.UiStyle
 import com.qtekfun.ultimatenotes.domain.list.NoteSortOrder
 import com.qtekfun.ultimatenotes.domain.lock.LockTimeout
 import kotlinx.serialization.Serializable
@@ -30,7 +31,9 @@ data class BackupSettings(
     val syncInterval: SyncInterval,
     val syncNetwork: SyncNetwork,
     val lockTimeout: LockTimeout,
-    val secureWindow: Boolean
+    val secureWindow: Boolean,
+    /** Backups made before the styles existed do not carry it. */
+    val uiStyle: UiStyle = UiStyle.SEGMENTED
 )
 
 /** The account with its app password. The `toString` never reveals the password. */
