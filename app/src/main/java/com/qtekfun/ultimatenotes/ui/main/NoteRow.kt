@@ -158,7 +158,7 @@ private fun NoteRowDetails(note: NoteListItem, display: RowDisplay) {
 
 /** Time for notes of today, the short date otherwise, in the device's language and zone. */
 @Composable
-private fun formatNoteDate(note: NoteListItem, section: NoteSection): String {
+internal fun formatNoteDate(note: NoteListItem, section: NoteSection): String {
     val locale = LocalLocale.current.platformLocale
     val zone = ZoneId.systemDefault()
     return remember(note.modified, section == NoteSection.Today, locale, zone) {

@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -63,7 +64,9 @@ fun UltimateNotesTheme(options: ThemeOptions = ThemeOptions(), content: @Composa
         dynamicDark = dynamicDarkColorScheme(context)
     )
     SystemBarIcons(light = colorScheme.background.luminance() > LIGHT_BACKGROUND)
-    MaterialExpressiveTheme(colorScheme = colorScheme, content = content)
+    CompositionLocalProvider(LocalUiStyle provides options.style) {
+        MaterialExpressiveTheme(colorScheme = colorScheme, content = content)
+    }
 }
 
 /**

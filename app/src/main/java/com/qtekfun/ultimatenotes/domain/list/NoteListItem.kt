@@ -3,6 +3,7 @@
 
 package com.qtekfun.ultimatenotes.domain.list
 
+import com.qtekfun.ultimatenotes.domain.checklist.TaskProgress
 import java.time.Instant
 
 /** One row of the list: what it shows, derived from a stored note. */
@@ -13,7 +14,9 @@ data class NoteListItem(
     /** The folder, `a/b` form; empty for no folder. */
     val category: String,
     val favorite: Boolean,
-    val modified: Instant
+    val modified: Instant,
+    /** Its checklist items, or null if it has none. */
+    val tasks: TaskProgress? = null
 ) {
     /** Never prints the title, preview or folder of the note. */
     override fun toString(): String = "NoteListItem(localId=$localId, content=<redacted>)"

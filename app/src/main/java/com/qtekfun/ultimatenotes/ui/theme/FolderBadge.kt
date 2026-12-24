@@ -47,18 +47,13 @@ fun FolderBadge(category: String, modifier: Modifier = Modifier, size: Dp = BADG
         return
     }
     val look = FolderLook.of(category)
-    val colors = MaterialTheme.colorScheme
-    val (container, content) = when (look.tone) {
-        0 -> colors.primaryContainer to colors.onPrimaryContainer
-        1 -> colors.secondaryContainer to colors.onSecondaryContainer
-        else -> colors.tertiaryContainer to colors.onTertiaryContainer
-    }
+    val tone = MaterialTheme.colorScheme.folderTone(category)
     ShapeBadge(
         painterResource(R.drawable.ic_folder),
         modifier,
         shape = FOLDER_SHAPES[look.shape].toShape(),
-        container = container,
-        content = content,
+        container = tone.container,
+        content = tone.content,
         size = size
     )
 }
