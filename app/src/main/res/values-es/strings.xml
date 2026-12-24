@@ -76,11 +76,13 @@
     <string name="task_progress">%1$d/%2$d</string>
     <plurals name="task_progress_spoken">
         <item quantity="one">%1$d de %2$d tarea hecha</item>
+        <item quantity="many">%1$d de %2$d tareas hechas</item>
         <item quantity="other">%1$d de %2$d tareas hechas</item>
     </plurals>
     <string name="list_empty_hint">Toca el lápiz para escribir una.</string>
     <string name="list_empty_favorites">Aún no hay notas favoritas.</string>
     <string name="list_empty_favorites_hint">Desliza una nota hacia la derecha para añadirla aquí.</string>
+    <string name="list_empty_favorites_hint_hold">Mantén pulsada una nota y toca el corazón para añadirla aquí.</string>
     <string name="list_empty_folder">Esta carpeta aún no tiene notas.</string>
     <string name="list_more">Más opciones</string>
     <string name="list_sort_by">Ordenar por</string>

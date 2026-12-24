@@ -30,11 +30,14 @@ internal fun NoteSection.key(): String = when (this) {
     else -> this::class.simpleName.orEmpty()
 }
 
+/** What to say when nothing is listed; [swipe] is whether the style has swipe gestures. */
 @Composable
-internal fun EmptyState(selection: FolderSelection) {
+internal fun EmptyState(selection: FolderSelection, swipe: Boolean = true) {
+    val favoritesHint =
+        if (swipe) R.string.list_empty_favorites_hint else R.string.list_empty_favorites_hint_hold
     val (title, hint) = when (selection) {
         FolderSelection.Favorites ->
-            R.string.list_empty_favorites to R.string.list_empty_favorites_hint
+            R.string.list_empty_favorites to favoritesHint
 
         FolderSelection.All, FolderSelection.NoFolder ->
             R.string.main_empty to R.string.list_empty_hint

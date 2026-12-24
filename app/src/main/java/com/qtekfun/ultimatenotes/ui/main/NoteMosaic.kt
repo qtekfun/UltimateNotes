@@ -39,7 +39,7 @@ internal fun NoteMosaic(state: MainUiState, actions: ListActions, contentPadding
                     Modifier.fillMaxWidth().padding(vertical = EMPTY_PADDING),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (state.loaded) EmptyState(state.selection)
+                    if (state.loaded) EmptyState(state.selection, swipe = false)
                 }
             }
         }

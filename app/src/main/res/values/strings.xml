@@ -82,6 +82,7 @@
     <string name="list_empty_hint">Tap the pencil to write one.</string>
     <string name="list_empty_favorites">No favorite notes yet.</string>
     <string name="list_empty_favorites_hint">Swipe a note to the right to add it here.</string>
+    <string name="list_empty_favorites_hint_hold">Hold a note and tap the heart to add it here.</string>
     <string name="list_empty_folder">This folder has no notes yet.</string>
     <string name="list_more">More options</string>
     <string name="list_sort_by">Sort by</string>
