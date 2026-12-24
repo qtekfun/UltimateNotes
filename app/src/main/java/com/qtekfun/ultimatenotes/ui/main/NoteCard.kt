@@ -158,7 +158,7 @@ private fun CardHeader(note: NoteListItem, display: RowDisplay) {
 
 /** A still wave and "done/total", read out as one sentence. */
 @Composable
-private fun CardProgress(tasks: TaskProgress) {
+internal fun CardProgress(tasks: TaskProgress) {
     val spoken = pluralStringResource(
         R.plurals.task_progress_spoken,
         tasks.total,

@@ -144,7 +144,7 @@ fun MainTopBar(
 
 /** Forces a sync now: it turns while a pass runs and turns red when the last one failed. */
 @Composable
-private fun SyncButton(state: MainUiState, onSync: () -> Unit) {
+internal fun SyncButton(state: MainUiState, onSync: () -> Unit) {
     val failed = state.sync.phase is SyncPhase.Error
     val angle = if (state.syncing) {
         val turning = rememberInfiniteTransition(label = "sync")
@@ -221,27 +221,37 @@ private fun MoreMenu(state: MainUiState, actions: ListActions) {
             )
             HorizontalDivider()
         }
-        Text(
-            stringResource(R.string.list_sort_by),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        SortMenuItems(state.sortOrder, actions.onSortOrder, onPicked = { open = false })
+    }
+}
+
+/** The sort orders inside an open menu, the current one ticked. */
+@Composable
+internal fun SortMenuItems(
+    current: NoteSortOrder,
+    onSortOrder: (NoteSortOrder) -> Unit,
+    onPicked: () -> Unit
+) {
+    Text(
+        stringResource(R.string.list_sort_by),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+    )
+    NoteSortOrder.entries.forEach { order ->
+        DropdownMenuItem(
+            text = { Text(stringResource(sortLabel(order))) },
+            leadingIcon = {
+                if (current == order) {
+                    Icon(Icons.Default.Check, contentDescription = null)
+                }
+            },
+            onClick = {
+                onPicked()
+                onSortOrder(order)
+            },
+            modifier = Modifier.semantics { selected = current == order }
         )
-        NoteSortOrder.entries.forEach { order ->
-            DropdownMenuItem(
-                text = { Text(stringResource(sortLabel(order))) },
-                leadingIcon = {
-                    if (state.sortOrder == order) {
-                        Icon(Icons.Default.Check, contentDescription = null)
-                    }
-                },
-                onClick = {
-                    open = false
-                    actions.onSortOrder(order)
-                },
-                modifier = Modifier.semantics { selected = state.sortOrder == order }
-            )
-        }
     }
 }
 
@@ -253,7 +263,7 @@ fun sortLabel(order: NoteSortOrder): Int = when (order) {
 }
 
 @Composable
-private fun folderTitle(selection: FolderSelection): String = when (selection) {
+internal fun folderTitle(selection: FolderSelection): String = when (selection) {
     FolderSelection.All -> stringResource(R.string.folder_all)
     FolderSelection.Favorites -> stringResource(R.string.folder_favorites)
     FolderSelection.NoFolder -> stringResource(R.string.folder_none)

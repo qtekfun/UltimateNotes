@@ -202,4 +202,12 @@
     <string name="local_network_allow">Permitir</string>
     <string name="local_network_open_settings">Abrir Ajustes</string>
     <string name="local_network_not_now">Ahora no</string>
+
+    <!-- Poster style -->
+    <string name="style_poster">Cartel</string>
+    <plurals name="poster_note_count">
+        <item quantity="one">%d nota</item>
+        <item quantity="many">%d notas</item>
+        <item quantity="other">%d notas</item>
+    </plurals>
 </resources>

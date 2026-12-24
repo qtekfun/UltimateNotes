@@ -49,7 +49,8 @@ internal data class RowDisplay(
     val count: Int,
     val showFolder: Boolean,
     val selecting: Boolean,
-    val selected: Boolean
+    val selected: Boolean,
+    val largeTitle: Boolean = false
 )
 
 @Composable
@@ -84,7 +85,11 @@ internal fun NoteRow(
     ) {
         Text(
             text = note.title.ifEmpty { stringResource(R.string.note_untitled) },
-            style = MaterialTheme.typography.titleMediumEmphasized,
+            style = if (display.largeTitle) {
+                MaterialTheme.typography.titleLargeEmphasized
+            } else {
+                MaterialTheme.typography.titleMediumEmphasized
+            },
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

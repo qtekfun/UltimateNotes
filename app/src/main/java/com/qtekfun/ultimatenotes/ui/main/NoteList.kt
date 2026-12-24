@@ -46,6 +46,7 @@ fun NoteList(
         when (LocalUiStyle.current) {
             UiStyle.SEGMENTED -> SegmentedNoteList(state, actions, contentPadding)
             UiStyle.MOSAIC -> NoteMosaic(state, actions, contentPadding)
+            UiStyle.POSTER -> PosterNoteList(state, actions, contentPadding)
         }
     }
 }
@@ -91,7 +92,7 @@ private fun SegmentedNoteList(
 }
 
 @Composable
-private fun SwipeableNoteRow(note: NoteListItem, display: RowDisplay, actions: ListActions) {
+internal fun SwipeableNoteRow(note: NoteListItem, display: RowDisplay, actions: ListActions) {
     val shapes = ListItemDefaults.segmentedShapes(display.index, display.count)
     SwipeableNote(note, actions, enabled = !display.selecting, shape = shapes.shape) {
         NoteRow(note, display, shapes, actions)

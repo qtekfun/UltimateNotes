@@ -201,4 +201,11 @@
     <string name="local_network_allow">Allow</string>
     <string name="local_network_open_settings">Open Settings</string>
     <string name="local_network_not_now">Not now</string>
+
+    <!-- Poster style -->
+    <string name="style_poster">Poster</string>
+    <plurals name="poster_note_count">
+        <item quantity="one">%d note</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
 </resources>

@@ -29,6 +29,7 @@ internal fun StylePicker(selected: UiStyle, onStyle: (UiStyle) -> Unit) {
                 label = when (style) {
                     UiStyle.SEGMENTED -> R.string.style_segmented
                     UiStyle.MOSAIC -> R.string.style_mosaic
+                    UiStyle.POSTER -> R.string.style_poster
                 },
                 selected = selected == style,
                 onClick = { onStyle(style) }

@@ -41,4 +41,4 @@ Hitos: **M0** = CI con artefacto debug (T01) · **M1** = primera versión usable
 ## Fase 6 — Material 3 Expressive
 - [x] **T22 Base Expressive + estilo Segmentado**: Compose BOM 2026.12.00 (Material 3 1.5.0, `compileSdk` 37.1), `MaterialExpressiveTheme`, paleta azul completa, insignias de carpeta, lista, cajón, búsqueda y editor.
 - [x] **T23 Estilo Mosaico + selector de estilo** en Ajustes › Apariencia (también en el backup, compatible con copias antiguas).
-- [ ] **T24 Estilo Cartel**.
+- [x] **T24 Estilo Cartel**.

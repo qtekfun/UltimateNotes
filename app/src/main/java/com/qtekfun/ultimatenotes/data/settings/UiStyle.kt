@@ -4,4 +4,4 @@
 package com.qtekfun.ultimatenotes.data.settings
 
 /** The look of the list, the folders and the editor (SPEC §7). */
-enum class UiStyle { SEGMENTED, MOSAIC }
+enum class UiStyle { SEGMENTED, MOSAIC, POSTER }
