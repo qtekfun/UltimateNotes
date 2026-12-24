@@ -45,6 +45,7 @@ import com.qtekfun.ultimatenotes.data.settings.AppSettings
 import com.qtekfun.ultimatenotes.data.settings.SyncInterval
 import com.qtekfun.ultimatenotes.data.settings.SyncNetwork
 import com.qtekfun.ultimatenotes.data.settings.ThemeMode
+import com.qtekfun.ultimatenotes.data.settings.UiStyle
 import com.qtekfun.ultimatenotes.domain.list.NoteSortOrder
 import com.qtekfun.ultimatenotes.ui.main.sortLabel
 import com.qtekfun.ultimatenotes.ui.theme.UltimateNotesTheme
@@ -69,6 +70,7 @@ fun SettingsScreen(
         onLogOut = viewModel::logOut,
         onSyncInterval = viewModel::setSyncInterval,
         onSyncNetwork = viewModel::setSyncNetwork,
+        onStyle = viewModel::setUiStyle,
         modifier = modifier,
         extraSections = {
             LockSettingsSection()
@@ -92,6 +94,7 @@ fun SettingsContent(
     modifier: Modifier = Modifier,
     onSyncInterval: (SyncInterval) -> Unit = {},
     onSyncNetwork: (SyncNetwork) -> Unit = {},
+    onStyle: (UiStyle) -> Unit = {},
     extraSections: @Composable () -> Unit = {}
 ) {
     Scaffold(
@@ -120,7 +123,8 @@ fun SettingsContent(
                 state.settings,
                 onTheme,
                 onAmoled,
-                onDynamicColor
+                onDynamicColor,
+                onStyle
             )
             ListSection(state.settings.sortOrder, onSortOrder)
             SyncSection(state.settings, onSyncInterval, onSyncNetwork)
@@ -169,7 +173,8 @@ private fun AppearanceSection(
     settings: AppSettings,
     onTheme: (ThemeMode) -> Unit,
     onAmoled: (Boolean) -> Unit,
-    onDynamicColor: (Boolean) -> Unit
+    onDynamicColor: (Boolean) -> Unit,
+    onStyle: (UiStyle) -> Unit
 ) {
     SectionHeader(R.string.settings_appearance)
     Text(
@@ -194,6 +199,7 @@ private fun AppearanceSection(
         settings.dynamicColor,
         onDynamicColor
     )
+    StylePicker(settings.uiStyle, onStyle)
     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
         Text(stringResource(R.string.settings_language), style = MaterialTheme.typography.bodyLarge)
         Text(

@@ -51,6 +51,9 @@
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="settings_style">Style</string>
+    <string name="style_segmented">Segmented</string>
+    <string name="style_mosaic">Mosaic</string>
     <string name="settings_amoled">Pure black</string>
     <string name="settings_amoled_hint">Black backgrounds in dark mode, for OLED screens.</string>
     <string name="settings_dynamic_color">Wallpaper colors</string>

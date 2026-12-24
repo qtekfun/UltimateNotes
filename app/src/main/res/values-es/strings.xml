@@ -50,6 +50,9 @@
     <string name="theme_system">Predeterminado del sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="settings_style">Estilo</string>
+    <string name="style_segmented">Segmentado</string>
+    <string name="style_mosaic">Mosaico</string>
     <string name="settings_amoled">Negro puro</string>
     <string name="settings_amoled_hint">Fondos negros en modo oscuro, para pantallas OLED.</string>
     <string name="settings_dynamic_color">Colores del fondo de pantalla</string>

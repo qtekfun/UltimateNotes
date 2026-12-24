@@ -12,6 +12,7 @@ import com.qtekfun.ultimatenotes.data.auth.ServerUrl
 import com.qtekfun.ultimatenotes.data.settings.FakePreferences
 import com.qtekfun.ultimatenotes.data.settings.SettingsRepository
 import com.qtekfun.ultimatenotes.data.settings.ThemeMode
+import com.qtekfun.ultimatenotes.data.settings.UiStyle
 import com.qtekfun.ultimatenotes.ui.theme.ThemeOptions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -89,9 +90,15 @@ class AppViewModelTest {
         repository.setTheme(ThemeMode.DARK)
         repository.setAmoled(true)
         repository.setDynamicColor(false)
+        repository.setUiStyle(UiStyle.MOSAIC)
 
         assertEquals(
-            ThemeOptions(ThemeMode.DARK, amoled = true, dynamicColor = false),
+            ThemeOptions(
+                ThemeMode.DARK,
+                amoled = true,
+                dynamicColor = false,
+                style = UiStyle.MOSAIC
+            ),
             model.theme.value
         )
     }

@@ -14,6 +14,7 @@ import com.qtekfun.ultimatenotes.data.settings.AppSettings
 import com.qtekfun.ultimatenotes.data.settings.FakePreferences
 import com.qtekfun.ultimatenotes.data.settings.SettingsRepository
 import com.qtekfun.ultimatenotes.data.settings.ThemeMode
+import com.qtekfun.ultimatenotes.data.settings.UiStyle
 import com.qtekfun.ultimatenotes.domain.auth.Logout
 import com.qtekfun.ultimatenotes.domain.list.NoteSortOrder
 import io.mockk.coEvery
@@ -56,13 +57,15 @@ class SettingsViewModelTest {
             model.setAmoled(true)
             model.setDynamicColor(false)
             model.setSortOrder(NoteSortOrder.TITLE)
+            model.setUiStyle(UiStyle.MOSAIC)
             val state = expectMostRecentItem()
             assertEquals(
                 AppSettings(
                     ThemeMode.DARK,
                     amoled = true,
                     dynamicColor = false,
-                    sortOrder = NoteSortOrder.TITLE
+                    sortOrder = NoteSortOrder.TITLE,
+                    uiStyle = UiStyle.MOSAIC
                 ),
                 state.settings
             )

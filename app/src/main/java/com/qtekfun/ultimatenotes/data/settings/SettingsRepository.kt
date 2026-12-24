@@ -24,6 +24,7 @@ private const val KEY_SYNC_NETWORK = "sync_network"
 private const val KEY_APP_LOCK = "app_lock"
 private const val KEY_LOCK_TIMEOUT = "lock_timeout"
 private const val KEY_SECURE_WINDOW = "secure_window"
+private const val KEY_UI_STYLE = "ui_style"
 
 /**
  * Per-device preferences. They are not note data, so they live in SharedPreferences rather than
@@ -35,9 +36,9 @@ class SettingsRepository @Inject constructor(
 ) {
     /** The current settings, and every change after. */
     val settings: Flow<AppSettings> = callbackFlow {
-        trySend(read())
+        trySend(preferences.readSettings())
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
-            trySend(read())
+            trySend(preferences.readSettings())
         }
         preferences.registerOnSharedPreferenceChangeListener(listener)
         awaitClose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
@@ -65,34 +66,38 @@ class SettingsRepository @Inject constructor(
 
     fun setSecureWindow(on: Boolean) = preferences.edit { putBoolean(KEY_SECURE_WINDOW, on) }
 
-    /** The settings right now, for callers that cannot wait for the [settings] flow. */
-    val current: AppSettings get() = read()
+    fun setUiStyle(style: UiStyle) = preferences.edit { putString(KEY_UI_STYLE, style.name) }
 
-    private fun read(): AppSettings {
-        val defaults = AppSettings()
-        val theme = preferences.getString(KEY_THEME, null)
-        val sortOrder = preferences.getString(KEY_SORT_ORDER, null)
-        val interval = preferences.getString(KEY_SYNC_INTERVAL, null)
-        val network = preferences.getString(KEY_SYNC_NETWORK, null)
-        val lockTimeout = preferences.getString(KEY_LOCK_TIMEOUT, null)
-        return AppSettings(
-            theme = ThemeMode.entries.firstOrNull { it.name == theme } ?: defaults.theme,
-            amoled = preferences.getBoolean(KEY_AMOLED, defaults.amoled),
-            dynamicColor = preferences.getBoolean(KEY_DYNAMIC_COLOR, defaults.dynamicColor),
-            sortOrder = NoteSortOrder.entries.firstOrNull { it.name == sortOrder }
-                ?: defaults.sortOrder,
-            syncInterval = SyncInterval.entries.firstOrNull { it.name == interval }
-                ?: defaults.syncInterval,
-            syncNetwork = SyncNetwork.entries.firstOrNull { it.name == network }
-                ?: defaults.syncNetwork,
-            appLockEnabled = preferences.getBoolean(KEY_APP_LOCK, defaults.appLockEnabled),
-            lockTimeout = LockTimeout.entries.firstOrNull { it.name == lockTimeout }
-                ?: defaults.lockTimeout,
-            secureWindow = preferences.getBoolean(KEY_SECURE_WINDOW, defaults.secureWindow)
-        )
-    }
+    /** The settings right now, for callers that cannot wait for the [settings] flow. */
+    val current: AppSettings get() = preferences.readSettings()
 
     companion object {
         const val SETTINGS_PREFERENCES = "settings"
     }
+}
+
+private fun SharedPreferences.readSettings(): AppSettings {
+    val defaults = AppSettings()
+    val theme = getString(KEY_THEME, null)
+    val sortOrder = getString(KEY_SORT_ORDER, null)
+    val interval = getString(KEY_SYNC_INTERVAL, null)
+    val network = getString(KEY_SYNC_NETWORK, null)
+    val lockTimeout = getString(KEY_LOCK_TIMEOUT, null)
+    val style = getString(KEY_UI_STYLE, null)
+    return AppSettings(
+        theme = ThemeMode.entries.firstOrNull { it.name == theme } ?: defaults.theme,
+        amoled = getBoolean(KEY_AMOLED, defaults.amoled),
+        dynamicColor = getBoolean(KEY_DYNAMIC_COLOR, defaults.dynamicColor),
+        sortOrder = NoteSortOrder.entries.firstOrNull { it.name == sortOrder }
+            ?: defaults.sortOrder,
+        syncInterval = SyncInterval.entries.firstOrNull { it.name == interval }
+            ?: defaults.syncInterval,
+        syncNetwork = SyncNetwork.entries.firstOrNull { it.name == network }
+            ?: defaults.syncNetwork,
+        appLockEnabled = getBoolean(KEY_APP_LOCK, defaults.appLockEnabled),
+        lockTimeout = LockTimeout.entries.firstOrNull { it.name == lockTimeout }
+            ?: defaults.lockTimeout,
+        secureWindow = getBoolean(KEY_SECURE_WINDOW, defaults.secureWindow),
+        uiStyle = UiStyle.entries.firstOrNull { it.name == style } ?: defaults.uiStyle
+    )
 }

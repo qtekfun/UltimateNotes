@@ -48,7 +48,7 @@ class AppViewModel @Inject constructor(session: AccountSession, settings: Settin
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val theme: StateFlow<ThemeOptions> = settings.settings
-        .map { ThemeOptions(it.theme, it.amoled, it.dynamicColor) }
+        .map { ThemeOptions(it.theme, it.amoled, it.dynamicColor, it.uiStyle) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, ThemeOptions())
 
     init {

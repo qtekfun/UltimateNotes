@@ -24,5 +24,7 @@ data class AppSettings(
     /** Time in the background after which the app locks again. */
     val lockTimeout: LockTimeout = LockTimeout.IMMEDIATELY,
     /** FLAG_SECURE: hides content in the app switcher and blocks screenshots. */
-    val secureWindow: Boolean = false
+    val secureWindow: Boolean = false,
+    /** The look of the list, the folders and the editor. */
+    val uiStyle: UiStyle = UiStyle.SEGMENTED
 )

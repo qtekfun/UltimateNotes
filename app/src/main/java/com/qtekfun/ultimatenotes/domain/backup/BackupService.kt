@@ -100,6 +100,7 @@ class BackupService @Inject constructor(
             settings.setSyncNetwork(syncNetwork)
             settings.setLockTimeout(lockTimeout)
             settings.setSecureWindow(secureWindow)
+            settings.setUiStyle(uiStyle)
         }
         BackupResult.Success(Unit)
     } catch (_: GeneralSecurityException) {
@@ -124,7 +125,8 @@ class BackupService @Inject constructor(
         syncInterval = syncInterval,
         syncNetwork = syncNetwork,
         lockTimeout = lockTimeout,
-        secureWindow = secureWindow
+        secureWindow = secureWindow,
+        uiStyle = uiStyle
     )
 
     companion object {

@@ -15,6 +15,7 @@ import com.qtekfun.ultimatenotes.data.settings.SettingsRepository
 import com.qtekfun.ultimatenotes.data.settings.SyncInterval
 import com.qtekfun.ultimatenotes.data.settings.SyncNetwork
 import com.qtekfun.ultimatenotes.data.settings.ThemeMode
+import com.qtekfun.ultimatenotes.data.settings.UiStyle
 import com.qtekfun.ultimatenotes.domain.list.NoteSortOrder
 import com.qtekfun.ultimatenotes.domain.lock.LockTimeout
 import java.security.GeneralSecurityException
@@ -67,6 +68,7 @@ class BackupServiceTest {
         old.settings.setSyncNetwork(SyncNetwork.UNMETERED)
         old.settings.setLockTimeout(LockTimeout.entries.last())
         old.settings.setSecureWindow(true)
+        old.settings.setUiStyle(UiStyle.MOSAIC)
         val file = exportFrom(old)
         val fresh = Phone(codec)
 
@@ -269,6 +271,22 @@ class BackupServiceTest {
         assertEquals(BackupResult.Success(Unit), result)
         assertEquals(ThemeMode.DARK, fresh.settings.current.theme)
         assertEquals("a", fresh.storage.stored?.username)
+    }
+
+    @Test
+    fun `a backup made before the styles restores as segmented`() = runTest {
+        val fresh = Phone(codec)
+        fresh.settings.setUiStyle(UiStyle.MOSAIC)
+        val content = """{$goodSettings,"account":$goodAccount}"""
+
+        val result = fresh.service.restore(
+            codec.seal(content.toByteArray(), passphrase),
+            passphrase
+        )
+
+        assertEquals(BackupResult.Success(Unit), result)
+        assertEquals(UiStyle.SEGMENTED, fresh.settings.current.uiStyle)
+        assertEquals(ThemeMode.DARK, fresh.settings.current.theme)
     }
 
     @Test
