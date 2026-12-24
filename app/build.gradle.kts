@@ -145,6 +145,13 @@ tasks.withType<Detekt>().configureEach {
     jvmTarget = "17"
 }
 
+// Hilt 2.61 brings a metadata reader that stops at Kotlin 2.4. Processors only: not in the APK.
+configurations.configureEach {
+    if (name.startsWith("ksp") || name.startsWith("hiltAnnotationProcessor")) {
+        resolutionStrategy.force(libs.kotlin.metadata.jvm)
+    }
+}
+
 ktlint {
     version.set(libs.versions.ktlint)
 }
