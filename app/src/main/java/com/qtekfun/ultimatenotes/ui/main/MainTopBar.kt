@@ -38,8 +38,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
@@ -70,6 +69,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -80,7 +80,9 @@ import com.qtekfun.ultimatenotes.domain.folder.FolderOverview
 import com.qtekfun.ultimatenotes.domain.folder.FolderSelection
 import com.qtekfun.ultimatenotes.domain.list.NoteSortOrder
 import com.qtekfun.ultimatenotes.sync.work.SyncPhase
+import com.qtekfun.ultimatenotes.ui.theme.TonalIconButton
 import com.qtekfun.ultimatenotes.ui.theme.UltimateNotesTheme
+import com.qtekfun.ultimatenotes.ui.theme.groupedBackground
 import kotlinx.coroutines.launch
 
 /** The large title with the hamburger, or the selection bar while notes are being picked. */
@@ -94,19 +96,21 @@ fun MainTopBar(
     scrollBehavior: TopAppBarScrollBehavior
 ) {
     val count = state.selectedIds.size
-    LargeTopAppBar(
+    LargeFlexibleTopAppBar(
         title = {
             Text(
-                if (state.selecting) {
-                    pluralStringResource(R.plurals.selected_count, count, count)
-                } else {
-                    folderTitle(state.selection)
-                }
+                fontWeight = FontWeight.Bold,
+                text =
+                    if (state.selecting) {
+                        pluralStringResource(R.plurals.selected_count, count, count)
+                    } else {
+                        folderTitle(state.selection)
+                    }
             )
         },
         navigationIcon = {
             if (state.selecting) {
-                IconButton(onClick = actions.onClearSelection) {
+                TonalIconButton(onClick = actions.onClearSelection) {
                     Icon(
                         Icons.Default.Close,
                         contentDescription = stringResource(R.string.select_close)
@@ -114,7 +118,7 @@ fun MainTopBar(
                 }
             } else {
                 // Where Apple Notes puts "Edit" (SPEC §7).
-                IconButton(onClick = onOpenDrawer) {
+                TonalIconButton(onClick = onOpenDrawer) {
                     Icon(
                         Icons.Default.Menu,
                         contentDescription = stringResource(R.string.folders_open)
@@ -130,6 +134,10 @@ fun MainTopBar(
             }
             MoreMenu(state, actions)
         },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.groupedBackground,
+            scrolledContainerColor = MaterialTheme.colorScheme.groupedBackground
+        ),
         scrollBehavior = scrollBehavior
     )
 }
@@ -153,7 +161,7 @@ private fun SyncButton(state: MainUiState, onSync: () -> Unit) {
     } else {
         0f
     }
-    IconButton(onClick = onSync, enabled = !state.syncing) {
+    TonalIconButton(onClick = onSync, enabled = !state.syncing) {
         Icon(
             Icons.Default.Refresh,
             contentDescription = stringResource(
@@ -176,7 +184,7 @@ private fun SelectionActions(state: MainUiState, actions: ListActions, onMove: (
     val allFavorite = state.groups.flatMap { it.notes }
         .filter { it.localId in state.selectedIds }
         .all { it.favorite }
-    IconButton(onClick = actions.onFavoriteSelected) {
+    TonalIconButton(onClick = actions.onFavoriteSelected) {
         Icon(
             if (allFavorite) Icons.Default.FavoriteBorder else Icons.Default.Favorite,
             contentDescription = stringResource(
@@ -184,13 +192,13 @@ private fun SelectionActions(state: MainUiState, actions: ListActions, onMove: (
             )
         )
     }
-    IconButton(onClick = onMove) {
+    TonalIconButton(onClick = onMove) {
         Icon(
             painterResource(R.drawable.ic_folder),
             contentDescription = stringResource(R.string.select_move)
         )
     }
-    IconButton(onClick = actions.onDeleteSelected) {
+    TonalIconButton(onClick = actions.onDeleteSelected) {
         Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.note_delete))
     }
 }
@@ -199,7 +207,7 @@ private fun SelectionActions(state: MainUiState, actions: ListActions, onMove: (
 @Composable
 private fun MoreMenu(state: MainUiState, actions: ListActions) {
     var open by rememberSaveable { mutableStateOf(false) }
-    IconButton(onClick = { open = true }) {
+    TonalIconButton(onClick = { open = true }) {
         Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.list_more))
     }
     DropdownMenu(expanded = open, onDismissRequest = { open = false }) {

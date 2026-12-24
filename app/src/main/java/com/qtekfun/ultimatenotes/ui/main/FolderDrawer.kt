@@ -3,33 +3,45 @@
 
 package com.qtekfun.ultimatenotes.ui.main
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
-import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.qtekfun.ultimatenotes.R
 import com.qtekfun.ultimatenotes.domain.folder.FolderNode
 import com.qtekfun.ultimatenotes.domain.folder.FolderOverview
 import com.qtekfun.ultimatenotes.domain.folder.FolderSelection
+import com.qtekfun.ultimatenotes.ui.theme.FolderBadge
+import com.qtekfun.ultimatenotes.ui.theme.ShapeBadge
 import com.qtekfun.ultimatenotes.ui.theme.UltimateNotesTheme
+import com.qtekfun.ultimatenotes.ui.theme.groupedBackground
+import com.qtekfun.ultimatenotes.ui.theme.groupedItem
 
 private val INDENT_PER_LEVEL = 16.dp
+private val GROUP_GAP = 12.dp
+private val SETTINGS_HEIGHT = 56.dp
 
 /**
  * The folder drawer (SPEC §7): All, Favorites, No folder, the category tree with counts, and
@@ -42,10 +54,10 @@ fun FolderDrawer(
     onSelect: (FolderSelection) -> Unit,
     onOpenSettings: () -> Unit
 ) {
-    ModalDrawerSheet {
+    ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.groupedBackground) {
         Text(
             text = stringResource(R.string.folders_title),
-            style = MaterialTheme.typography.titleLarge,
+            style = MaterialTheme.typography.headlineMediumEmphasized,
             modifier = Modifier.padding(horizontal = 28.dp, vertical = 16.dp)
         )
         FolderList(
@@ -54,19 +66,20 @@ fun FolderDrawer(
             onSelect = onSelect,
             modifier = Modifier.weight(1f)
         )
-        Column {
-            HorizontalDivider(modifier = Modifier.padding(horizontal = 28.dp))
-            NavigationDrawerItem(
-                label = { Text(stringResource(R.string.folders_settings)) },
-                icon = { Icon(Icons.Default.Settings, contentDescription = null) },
-                selected = false,
-                onClick = onOpenSettings,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+        FilledTonalButton(
+            onClick = onOpenSettings,
+            modifier = Modifier.padding(16.dp).heightIn(min = SETTINGS_HEIGHT)
+        ) {
+            Icon(Icons.Default.Settings, contentDescription = null)
+            Text(
+                stringResource(R.string.folders_settings),
+                modifier = Modifier.padding(start = 8.dp)
             )
         }
     }
 }
 
+/** Three groups of joined rows: everything, the two special lists, and the folder tree. */
 @Composable
 private fun FolderList(
     folders: FolderOverview,
@@ -76,71 +89,88 @@ private fun FolderList(
 ) {
     LazyColumn(
         modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 12.dp)
+        contentPadding = PaddingValues(horizontal = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
     ) {
         item {
             FolderItem(
-                label = stringResource(R.string.folder_all),
-                count = folders.total,
-                icon = {
-                    Icon(painterResource(R.drawable.ic_notes), contentDescription = null)
+                folder = FolderRow(stringResource(R.string.folder_all), folders.total) {
+                    ShapeBadge(painterResource(R.drawable.ic_notes))
                 },
                 selected = selection == FolderSelection.All,
-                onClick = { onSelect(FolderSelection.All) }
+                onClick = { onSelect(FolderSelection.All) },
+                shapes = ListItemDefaults.segmentedShapes(0, 1)
             )
         }
         item {
             FolderItem(
-                label = stringResource(R.string.folder_favorites),
-                count = folders.favorites,
-                icon = { Icon(Icons.Default.Star, contentDescription = null) },
+                folder = FolderRow(stringResource(R.string.folder_favorites), folders.favorites) {
+                    ShapeBadge(rememberVectorPainter(Icons.Default.Favorite))
+                },
                 selected = selection == FolderSelection.Favorites,
-                onClick = { onSelect(FolderSelection.Favorites) }
+                onClick = { onSelect(FolderSelection.Favorites) },
+                shapes = ListItemDefaults.segmentedShapes(0, 2),
+                modifier = Modifier.padding(top = GROUP_GAP)
             )
         }
         item {
             FolderItem(
-                label = stringResource(R.string.folder_none),
-                count = folders.noFolder,
-                icon = {
-                    Icon(painterResource(R.drawable.ic_folder), contentDescription = null)
+                folder = FolderRow(stringResource(R.string.folder_none), folders.noFolder) {
+                    FolderBadge("")
                 },
                 selected = selection == FolderSelection.NoFolder,
-                onClick = { onSelect(FolderSelection.NoFolder) }
+                onClick = { onSelect(FolderSelection.NoFolder) },
+                shapes = ListItemDefaults.segmentedShapes(1, 2),
+                modifier = Modifier.padding(bottom = GROUP_GAP)
             )
         }
-        items(folders.folders, key = FolderNode::path) { node ->
+        itemsIndexed(folders.folders, key = { _, node -> node.path }) { index, node ->
             FolderItem(
-                label = node.name,
-                count = node.noteCount,
-                icon = {
-                    Icon(painterResource(R.drawable.ic_folder), contentDescription = null)
-                },
+                folder = FolderRow(node.name, node.noteCount) { FolderBadge(node.path) },
                 selected = selection == FolderSelection.Folder(node.path),
                 onClick = { onSelect(FolderSelection.Folder(node.path)) },
+                shapes = ListItemDefaults.segmentedShapes(index, folders.folders.size),
                 modifier = Modifier.padding(start = INDENT_PER_LEVEL * node.depth)
             )
         }
     }
 }
 
+/** What a row of the drawer says. */
+private class FolderRow(val label: String, val count: Int, val badge: @Composable () -> Unit)
+
 @Composable
 private fun FolderItem(
-    label: String,
-    count: Int,
-    icon: @Composable () -> Unit,
+    folder: FolderRow,
     selected: Boolean,
     onClick: () -> Unit,
+    shapes: ListItemShapes,
     modifier: Modifier = Modifier
 ) {
-    NavigationDrawerItem(
-        label = { Text(label) },
+    val colors = MaterialTheme.colorScheme
+    SegmentedListItem(
         selected = selected,
         onClick = onClick,
+        shapes = shapes.copy(selectedShape = CircleShape),
         modifier = modifier,
-        icon = icon,
-        badge = { Text(count.toString()) }
-    )
+        colors = ListItemDefaults.segmentedColors(
+            containerColor = colors.groupedItem,
+            selectedContainerColor = colors.primary,
+            selectedContentColor = colors.onPrimary,
+            selectedTrailingContentColor = colors.onPrimary
+        ),
+        leadingContent = folder.badge,
+        trailingContent = {
+            Text(folder.count.toString(), style = MaterialTheme.typography.labelLargeEmphasized)
+        }
+    ) {
+        Text(
+            folder.label,
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
 }
 
 @Preview

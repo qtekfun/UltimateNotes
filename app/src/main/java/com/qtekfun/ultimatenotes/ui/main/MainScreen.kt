@@ -74,6 +74,7 @@ import com.qtekfun.ultimatenotes.ui.search.SearchActions
 import com.qtekfun.ultimatenotes.ui.search.SearchScreen
 import com.qtekfun.ultimatenotes.ui.search.SearchViewModel
 import com.qtekfun.ultimatenotes.ui.theme.UltimateNotesTheme
+import com.qtekfun.ultimatenotes.ui.theme.groupedBackground
 import kotlinx.coroutines.launch
 
 /** The main screen: folder drawer, large title, note list and the floating search bar. */
@@ -169,6 +170,7 @@ fun MainContent(
         Box(Modifier.fillMaxSize()) {
             Scaffold(
                 modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+                containerColor = MaterialTheme.colorScheme.groupedBackground,
                 topBar = {
                     MainTopBar(
                         state = state,

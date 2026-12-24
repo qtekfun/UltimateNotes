@@ -4,11 +4,11 @@
 package com.qtekfun.ultimatenotes.ui.search
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -31,10 +31,12 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -49,7 +51,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -64,15 +65,17 @@ import com.qtekfun.ultimatenotes.domain.TextRange
 import com.qtekfun.ultimatenotes.domain.folder.FolderSelection
 import com.qtekfun.ultimatenotes.domain.search.Highlighted
 import com.qtekfun.ultimatenotes.domain.search.SearchResult
+import com.qtekfun.ultimatenotes.ui.theme.FolderBadge
 import com.qtekfun.ultimatenotes.ui.theme.UltimateNotesTheme
+import com.qtekfun.ultimatenotes.ui.theme.groupedBackground
+import com.qtekfun.ultimatenotes.ui.theme.groupedItem
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-private val BAR_HEIGHT = 56.dp
+private val BAR_HEIGHT = 64.dp
 private val ROW_MIN_HEIGHT = 72.dp
-private val ICON_SIZE = 16.dp
 
 /**
  * The search screen (SPEC §7): results above, and the search capsule pinned at the bottom. The
@@ -82,7 +85,10 @@ private val ICON_SIZE = 16.dp
 @Composable
 fun SearchScreen(state: SearchUiState, actions: SearchActions, modifier: Modifier = Modifier) {
     BackHandler(onBack = actions.onClose)
-    Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.groupedBackground
+    ) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             ScopeChips(state, actions.onScopeChange)
             Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -159,54 +165,69 @@ private fun Message(title: Int, hint: Int?) {
 
 @Composable
 private fun Results(results: List<SearchResult>, showFolder: Boolean, onOpenNote: (Long) -> Unit) {
-    LazyColumn(Modifier.fillMaxSize()) {
-        items(results, key = { it.localId }) { result ->
-            ResultRow(result, showFolder, onOpenNote)
+    LazyColumn(
+        Modifier.fillMaxSize().padding(horizontal = 16.dp),
+        contentPadding = PaddingValues(vertical = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+    ) {
+        itemsIndexed(results, key = { _, result -> result.localId }) { index, result ->
+            ResultRow(
+                result = result,
+                showFolder = showFolder,
+                shapes = ListItemDefaults.segmentedShapes(index, results.size),
+                onOpen = onOpenNote
+            )
         }
     }
 }
 
 @Composable
-private fun ResultRow(result: SearchResult, showFolder: Boolean, onOpen: (Long) -> Unit) {
-    val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clickable { onOpen(result.localId) }
-            .heightIn(min = ROW_MIN_HEIGHT)
-            .semantics(mergeDescendants = true) {}
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        if (result.title.text.isEmpty()) {
-            Text(
-                stringResource(R.string.note_untitled),
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+private fun ResultRow(
+    result: SearchResult,
+    showFolder: Boolean,
+    shapes: ListItemShapes,
+    onOpen: (Long) -> Unit
+) {
+    SegmentedListItem(
+        onClick = { onOpen(result.localId) },
+        shapes = shapes,
+        modifier = Modifier.heightIn(min = ROW_MIN_HEIGHT).semantics(mergeDescendants = true) {},
+        colors = ListItemDefaults.segmentedColors(
+            containerColor = MaterialTheme.colorScheme.groupedItem
+        ),
+        leadingContent = if (showFolder) {
+            { FolderBadge(result.category) }
         } else {
-            Text(
-                rememberHighlightedText(result.title),
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            null
+        },
+        supportingContent = {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    if (result.snippet.text.isEmpty()) {
+                        AnnotatedString(stringResource(R.string.note_no_preview))
+                    } else {
+                        rememberHighlightedText(result.snippet)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                ResultMeta(result, showFolder)
+            }
         }
+    ) {
         Text(
-            if (result.snippet.text.isEmpty()) {
-                AnnotatedString(stringResource(R.string.note_no_preview))
+            if (result.title.text.isEmpty()) {
+                AnnotatedString(stringResource(R.string.note_untitled))
             } else {
-                rememberHighlightedText(result.snippet)
+                rememberHighlightedText(result.title)
             },
-            style = MaterialTheme.typography.bodyMedium,
-            color = muted,
-            maxLines = 2,
+            style = MaterialTheme.typography.titleMediumEmphasized,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
-        ResultMeta(result, showFolder)
     }
-    HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
 }
 
 /** Date and, when the results come from several folders, the folder of the note. */
@@ -223,12 +244,6 @@ private fun ResultMeta(result: SearchResult, showFolder: Boolean) {
             color = muted
         )
         if (showFolder && result.category.isNotEmpty()) {
-            Icon(
-                painterResource(R.drawable.ic_folder),
-                contentDescription = null,
-                modifier = Modifier.size(ICON_SIZE),
-                tint = muted
-            )
             Text(
                 result.category,
                 style = MaterialTheme.typography.labelMedium,
@@ -288,8 +303,8 @@ private fun SearchField(query: String, actions: SearchActions) {
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
             colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                focusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                unfocusedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                 focusedIndicatorColor = Color.Transparent,
                 unfocusedIndicatorColor = Color.Transparent,
                 disabledIndicatorColor = Color.Transparent
