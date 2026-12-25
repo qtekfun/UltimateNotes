@@ -9,6 +9,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Changed
+- New app icon: a yellow sticky note with a scribble. The sync notification now shows it in one color instead of a plain shape.
+
 ## [0.1.0-rc.4] - 2026-12-24
 
 A new look, in three styles to choose from.

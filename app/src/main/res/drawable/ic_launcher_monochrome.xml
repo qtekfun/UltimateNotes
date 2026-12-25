@@ -3,20 +3,23 @@
   SPDX-FileCopyrightText: 2026 UltimateNotes contributors
   SPDX-License-Identifier: GPL-3.0-or-later
 -->
-<!-- Themed icon layer: only the alpha counts. The text lines and a gap around the pencil are
-     holes (opposite winding), so the sheet does not turn into a solid blob. -->
+<!-- The sticky note in one color, with the scribble cut out, for themed icons and notifications. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group>
-        <clip-path android:pathData="M0,0H108V108H0ZM48.47,71.53L64.62,65.21L86.33,43.5L76.5,33.67L54.79,55.38Z" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:rotation="-7">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M32,28H62A4,4 0 0 1 66,32V76A4,4 0 0 1 62,80H32A4,4 0 0 1 28,76V32A4,4 0 0 1 32,28ZM34,44A2,2 0 0 0 36,46H58A2,2 0 0 0 60,44A2,2 0 0 0 58,42H36A2,2 0 0 0 34,44ZM34,54A2,2 0 0 0 36,56H58A2,2 0 0 0 60,54A2,2 0 0 0 58,52H36A2,2 0 0 0 34,54ZM34,64A2,2 0 0 0 36,66H46A2,2 0 0 0 48,64A2,2 0 0 0 46,62H36A2,2 0 0 0 34,64Z" />
+            android:fillType="evenOdd"
+            android:pathData="M37,32H71A5,5 0 0 1 76,37V60H66A6,6 0 0 0 60,66V76H37A5,5 0 0 1 32,71V37A5,5 0 0 1 37,32ZM38.91,44.3C39.85,41.51 41.89,39.2 44.59,39.2C47.62,39.2 49.21,41.96 49.4,44.86C49.49,46.33 50.2,46.4 50.3,46.4C50.4,46.4 51.11,46.33 51.2,44.86C51.41,41.53 53.65,39.2 56.5,39.2C59.35,39.2 61.59,41.53 61.8,44.86C61.91,46.76 62.62,46.4 62.21,46.4C62.14,46.4 63.05,46.31 63.71,44.3A2.2,2.2 0 0 1 67.89,45.7C66.95,48.49 64.91,50.8 62.21,50.8C59.18,50.8 57.59,48.04 57.4,45.14C57.31,43.67 56.6,43.6 56.5,43.6C56.4,43.6 55.69,43.67 55.6,45.14C55.39,48.47 53.15,50.8 50.3,50.8C47.45,50.8 45.21,48.47 45,45.14C44.89,43.24 44.18,43.6 44.59,43.6C44.66,43.6 43.75,43.69 43.09,45.7A2.2,2.2 0 0 1 38.91,44.3ZM41,55.8H51A2.2,2.2 0 0 1 51,60.2H41A2.2,2.2 0 0 1 41,55.8Z" />
+        <path
+            android:fillAlpha="0.6"
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M75,64L64,75V67A3,3 0 0 1 67,64Z" />
     </group>
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M52,68L63.5,63.5L83.5,43.5L76.5,36.5L56.5,56.5Z" />
 </vector>

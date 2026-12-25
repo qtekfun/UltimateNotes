@@ -38,7 +38,7 @@ class SyncWorker(context: Context, params: WorkerParameters, private val runner:
         )
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setContentTitle(applicationContext.getString(R.string.sync_notification_title))
-            .setSmallIcon(R.mipmap.ic_launcher)
+            .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setOngoing(true)
             .build()
         return ForegroundInfo(
