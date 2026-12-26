@@ -9,6 +9,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.0-rc.7] - 2026-12-26
+
+### Changed
+- The icon on the home screen now says Notes. The app keeps its full name, UltimateNotes, in the system settings and inside the app.
+
 ## [0.1.0-rc.6] - 2026-12-25
 
 ### Changed
