@@ -9,6 +9,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.0-rc.8] - 2026-12-26
+
+### Changed
+- The name under the icon follows the phone's language: Notas in Spanish.
+
 ## [0.1.0-rc.7] - 2026-12-26
 
 ### Changed

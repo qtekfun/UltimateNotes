@@ -210,4 +210,5 @@
         <item quantity="many">%d notas</item>
         <item quantity="other">%d notas</item>
     </plurals>
+    <string name="launcher_name">Notas</string>
 </resources>
