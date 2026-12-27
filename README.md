@@ -73,7 +73,7 @@ Release and F-Droid steps are in [`RELEASING.md`](RELEASING.md).
 
 - [`PRIVACY.md`](PRIVACY.md): what data goes where.
 - [`SPEC.md`](SPEC.md): what the app does. [`PLAN.md`](PLAN.md): the order it is built in.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md), [`CLAUDE.md`](CLAUDE.md).
+- [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Sister apps
 
