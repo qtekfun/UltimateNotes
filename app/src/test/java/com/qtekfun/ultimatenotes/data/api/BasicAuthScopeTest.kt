@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -37,7 +38,11 @@ class BasicAuthScopeTest {
     fun `a request for another host is sent without credentials`() {
         other.enqueue(MockResponse.Builder().code(200).build())
         val client = OkHttpClient.Builder()
-            .addInterceptor(BasicAuthInterceptor({ credentials }, host = "cloud.example.org"))
+            .addInterceptor(
+                BasicAuthInterceptor({
+                    credentials
+                }, "https://cloud.example.org/".toHttpUrl())
+            )
             .build()
 
         client.newCall(
@@ -48,10 +53,24 @@ class BasicAuthScopeTest {
     }
 
     @Test
+    fun `another port of the same host is another server`() {
+        other.enqueue(MockResponse.Builder().code(200).build())
+        val client = OkHttpClient.Builder()
+            .addInterceptor(BasicAuthInterceptor({ credentials }, home.url("/")))
+            .build()
+
+        client.newCall(okhttp3.Request.Builder().url(other.url("/")).build()).execute().close()
+
+        assertNull(other.takeRequest().headers["Authorization"])
+    }
+
+    @Test
     fun `host matching ignores case`() {
         home.enqueue(MockResponse.Builder().code(200).build())
+        val upper = home.url("/").toString()
+            .replace(home.hostName, home.hostName.uppercase()).toHttpUrl()
         val client = OkHttpClient.Builder()
-            .addInterceptor(BasicAuthInterceptor({ credentials }, host = home.hostName.uppercase()))
+            .addInterceptor(BasicAuthInterceptor({ credentials }, upper))
             .build()
 
         client.newCall(okhttp3.Request.Builder().url(home.url("/")).build()).execute().close()

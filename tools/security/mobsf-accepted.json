@@ -1,0 +1,9 @@
+{
+  "high": {
+    "certificate: Missing Code Signing certificate": "CI scans the release build before it is signed; the release workflow signs it.",
+    "network: Base config is configured to trust user installed certificates": "People with a server at home install their own certificate authority; plain http stays forbidden."
+  },
+  "permission": {
+    "android.permission.ACCESS_LOCAL_NETWORK": "Reaches the user's own server on the local network."
+  }
+}

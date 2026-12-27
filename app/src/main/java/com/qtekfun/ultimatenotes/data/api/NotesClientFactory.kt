@@ -21,7 +21,7 @@ class NotesClientFactory @Inject constructor(
     fun create(serverUrl: String, httpClient: OkHttpClient = OkHttpClient()): NotesClient {
         val baseUrl = baseUrl(serverUrl)
         val client = httpClient.newBuilder()
-            .addInterceptor(BasicAuthInterceptor(credentials, baseUrl.toHttpUrl().host))
+            .addInterceptor(BasicAuthInterceptor(credentials, baseUrl.toHttpUrl()))
             // Never follow an https -> http redirect: it would downgrade the connection.
             .followSslRedirects(false)
             .build()
