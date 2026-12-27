@@ -130,6 +130,13 @@ class EditorViewModelTest {
 
     private suspend fun all() = dao.observeAll().first()
 
+    /**
+     * Lets the autosave that opening a note starts run out (it has nothing to save). The wait for the
+     * database may or may not move the test clock up to it, and a test that types at that very moment
+     * would see its text saved at once instead of a second later.
+     */
+    private fun TestScope.passOpeningAutosave() = advanceTimeBy(1_001)
+
     /** Opens a note and waits until the (database) load is over. */
     private suspend fun EditorViewModel.openAndWait(id: Long, category: String = "") {
         open(id, category)
@@ -203,6 +210,7 @@ class EditorViewModelTest {
         val id = synced("hello")
         val model = model()
         model.openAndWait(id)
+        passOpeningAutosave()
         typeInto(model, "hello w")
         advanceTimeBy(900)
         // Not a suspending read: waiting on the database would let the test clock run on.
@@ -319,6 +327,7 @@ class EditorViewModelTest {
         val id = synced("body", title = "Old")
         val model = model()
         model.openAndWait(id)
+        passOpeningAutosave()
         typeTitle(model, "Renamed")
         advanceTimeBy(900)
         coVerify(exactly = 0) { writer.update(any(), any(), any()) }
