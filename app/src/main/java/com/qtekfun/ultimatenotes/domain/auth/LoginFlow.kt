@@ -73,7 +73,8 @@ class LoginFlow @Inject constructor(
             is AuthResult.Success -> result.value
             else -> return errorOf(result)
         }
-        emit(LoginState.WaitingForBrowser(start.login))
+        val page = browserPage(start.login, server) ?: return LoginError.NOT_NEXTCLOUD
+        emit(LoginState.WaitingForBrowser(page))
         val endpoint = securePollEndpoint(start.poll.endpoint, server)
         val login =
             poll(api, endpoint, start.poll.token, pollInterval, timeout)
@@ -150,5 +151,14 @@ class LoginFlow @Inject constructor(
                 endpoint
             }
         }
+
+        /**
+         * The login page the server asks to open. Only a web page, and over https like everything
+         * else: any other link (`tel:`, `intent:`...) would be opened by some other app.
+         */
+        fun browserPage(login: String, server: ServerUrl): String? =
+            securePollEndpoint(login, server).toHttpUrlOrNull()
+                ?.takeIf { it.isHttps || !server.root.isHttps }
+                ?.toString()
     }
 }
