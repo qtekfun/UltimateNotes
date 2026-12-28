@@ -53,7 +53,7 @@ con `git revert` del PR indicado.
 - Las instalaciones en el OPPO PGEM10 fallaron con `Failure [-99]` (confirmación de OPPO sin
   aceptar); nada se ha ejecutado en él.
 - La tablet Huawei (MRO-W09) conserva la app de depuración y el APK de tests instrumentados
-  (`com.qtekfun.ultimatenotes.test`) instalados por un agente. El test
+  (`com.alforjadigital.ultimatenotes.test`) instalados por un agente. El test
   `tappingACheckboxTogglesExactlyOneCharacterAndUndoRestoresIt` falla ahí también en `master`
   (coordenadas ajustadas a un móvil).
 - Sin validar en dispositivo: IME real, casillas, TalkBack, biometría, SAF, sync contra un

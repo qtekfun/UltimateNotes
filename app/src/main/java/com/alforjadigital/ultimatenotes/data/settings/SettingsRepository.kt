@@ -1,0 +1,103 @@
+// SPDX-FileCopyrightText: 2026 UltimateNotes contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.alforjadigital.ultimatenotes.data.settings
+
+import android.content.SharedPreferences
+import androidx.core.content.edit
+import com.alforjadigital.ultimatenotes.domain.list.NoteSortOrder
+import com.alforjadigital.ultimatenotes.domain.lock.LockTimeout
+import javax.inject.Inject
+import javax.inject.Named
+import javax.inject.Singleton
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+
+private const val KEY_THEME = "theme"
+private const val KEY_AMOLED = "amoled"
+private const val KEY_DYNAMIC_COLOR = "dynamic_color"
+private const val KEY_SORT_ORDER = "sort_order"
+private const val KEY_SYNC_INTERVAL = "sync_interval"
+private const val KEY_SYNC_NETWORK = "sync_network"
+private const val KEY_APP_LOCK = "app_lock"
+private const val KEY_LOCK_TIMEOUT = "lock_timeout"
+private const val KEY_SECURE_WINDOW = "secure_window"
+private const val KEY_UI_STYLE = "ui_style"
+
+/**
+ * Per-device preferences. They are not note data, so they live in SharedPreferences rather than
+ * in Room, and need no extra library.
+ */
+@Singleton
+class SettingsRepository @Inject constructor(
+    @Named(SETTINGS_PREFERENCES) private val preferences: SharedPreferences
+) {
+    /** The current settings, and every change after. */
+    val settings: Flow<AppSettings> = callbackFlow {
+        trySend(preferences.readSettings())
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+            trySend(preferences.readSettings())
+        }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        awaitClose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }.distinctUntilChanged()
+
+    fun setTheme(theme: ThemeMode) = preferences.edit { putString(KEY_THEME, theme.name) }
+
+    fun setAmoled(on: Boolean) = preferences.edit { putBoolean(KEY_AMOLED, on) }
+
+    fun setDynamicColor(on: Boolean) = preferences.edit { putBoolean(KEY_DYNAMIC_COLOR, on) }
+
+    fun setSortOrder(order: NoteSortOrder) =
+        preferences.edit { putString(KEY_SORT_ORDER, order.name) }
+
+    fun setSyncInterval(interval: SyncInterval) =
+        preferences.edit { putString(KEY_SYNC_INTERVAL, interval.name) }
+
+    fun setSyncNetwork(network: SyncNetwork) =
+        preferences.edit { putString(KEY_SYNC_NETWORK, network.name) }
+
+    fun setAppLockEnabled(on: Boolean) = preferences.edit { putBoolean(KEY_APP_LOCK, on) }
+
+    fun setLockTimeout(timeout: LockTimeout) =
+        preferences.edit { putString(KEY_LOCK_TIMEOUT, timeout.name) }
+
+    fun setSecureWindow(on: Boolean) = preferences.edit { putBoolean(KEY_SECURE_WINDOW, on) }
+
+    fun setUiStyle(style: UiStyle) = preferences.edit { putString(KEY_UI_STYLE, style.name) }
+
+    /** The settings right now, for callers that cannot wait for the [settings] flow. */
+    val current: AppSettings get() = preferences.readSettings()
+
+    companion object {
+        const val SETTINGS_PREFERENCES = "settings"
+    }
+}
+
+private fun SharedPreferences.readSettings(): AppSettings {
+    val defaults = AppSettings()
+    val theme = getString(KEY_THEME, null)
+    val sortOrder = getString(KEY_SORT_ORDER, null)
+    val interval = getString(KEY_SYNC_INTERVAL, null)
+    val network = getString(KEY_SYNC_NETWORK, null)
+    val lockTimeout = getString(KEY_LOCK_TIMEOUT, null)
+    val style = getString(KEY_UI_STYLE, null)
+    return AppSettings(
+        theme = ThemeMode.entries.firstOrNull { it.name == theme } ?: defaults.theme,
+        amoled = getBoolean(KEY_AMOLED, defaults.amoled),
+        dynamicColor = getBoolean(KEY_DYNAMIC_COLOR, defaults.dynamicColor),
+        sortOrder = NoteSortOrder.entries.firstOrNull { it.name == sortOrder }
+            ?: defaults.sortOrder,
+        syncInterval = SyncInterval.entries.firstOrNull { it.name == interval }
+            ?: defaults.syncInterval,
+        syncNetwork = SyncNetwork.entries.firstOrNull { it.name == network }
+            ?: defaults.syncNetwork,
+        appLockEnabled = getBoolean(KEY_APP_LOCK, defaults.appLockEnabled),
+        lockTimeout = LockTimeout.entries.firstOrNull { it.name == lockTimeout }
+            ?: defaults.lockTimeout,
+        secureWindow = getBoolean(KEY_SECURE_WINDOW, defaults.secureWindow),
+        uiStyle = UiStyle.entries.firstOrNull { it.name == style } ?: defaults.uiStyle
+    )
+}

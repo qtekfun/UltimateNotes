@@ -25,7 +25,7 @@ esac
 [ -n "$2" ] || usage
 
 ADB=(adb "$1" "$2")
-PKG=com.qtekfun.ultimatenotes
+PKG=com.alforjadigital.ultimatenotes
 RUNNER="$PKG.test/$PKG.HiltTestRunner"
 SHOTS="/sdcard/Android/media/$PKG/screenshots"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

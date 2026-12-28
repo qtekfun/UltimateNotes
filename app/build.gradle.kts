@@ -44,18 +44,18 @@ fun versionCodeOf(version: String): Int {
 val releaseKeystore: String? = System.getenv("UN_KEYSTORE_FILE")
 
 android {
-    namespace = "com.qtekfun.ultimatenotes"
+    namespace = "com.alforjadigital.ultimatenotes"
     compileSdk {
         version = release(37) { minorApiLevel = 1 }
     }
 
     defaultConfig {
-        applicationId = "com.qtekfun.ultimatenotes"
+        applicationId = "com.alforjadigital.ultimatenotes"
         minSdk = 31
         targetSdk = 37
         versionCode = versionCodeOf(appVersion)
         versionName = appVersion
-        testInstrumentationRunner = "com.qtekfun.ultimatenotes.HiltTestRunner"
+        testInstrumentationRunner = "com.alforjadigital.ultimatenotes.HiltTestRunner"
     }
 
     signingConfigs {
@@ -159,15 +159,15 @@ ktlint {
 // sync queue, the Markdown model converter and the checklist parser. Generated code and pure
 // Compose UI are excluded.
 val coveredPackages = listOf(
-    "com.qtekfun.ultimatenotes.domain",
-    "com.qtekfun.ultimatenotes.data",
-    "com.qtekfun.ultimatenotes.sync"
+    "com.alforjadigital.ultimatenotes.domain",
+    "com.alforjadigital.ultimatenotes.data",
+    "com.alforjadigital.ultimatenotes.sync"
 )
 val criticalPackages = listOf(
-    "com.qtekfun.ultimatenotes.sync.queue",
-    "com.qtekfun.ultimatenotes.sync.conflict",
-    "com.qtekfun.ultimatenotes.domain.markdown",
-    "com.qtekfun.ultimatenotes.domain.checklist"
+    "com.alforjadigital.ultimatenotes.sync.queue",
+    "com.alforjadigital.ultimatenotes.sync.conflict",
+    "com.alforjadigital.ultimatenotes.domain.markdown",
+    "com.alforjadigital.ultimatenotes.domain.checklist"
 )
 
 /**
@@ -175,7 +175,7 @@ val criticalPackages = listOf(
  * variant: variant filters replace the global ones instead of adding to them.
  */
 fun KoverReportFilter.generatedAndUiCode() {
-    packages("com.qtekfun.ultimatenotes.ui", "dagger.hilt.internal", "hilt_aggregated_deps")
+    packages("com.alforjadigital.ultimatenotes.ui", "dagger.hilt.internal", "hilt_aggregated_deps")
     classes(
         "*.R",
         "*.R$*",
