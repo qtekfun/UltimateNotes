@@ -8,9 +8,9 @@ name: E2E
 on:
   pull_request:
     paths:
-      - "app/src/main/java/com/qtekfun/ultimatenotes/data/**"
-      - "app/src/main/java/com/qtekfun/ultimatenotes/sync/**"
-      - "app/src/test/java/com/qtekfun/ultimatenotes/e2e/**"
+      - "app/src/main/java/com/alforjadigital/ultimatenotes/data/**"
+      - "app/src/main/java/com/alforjadigital/ultimatenotes/sync/**"
+      - "app/src/test/java/com/alforjadigital/ultimatenotes/e2e/**"
       - "e2e/**"
       - ".github/workflows/e2e.yml"
   schedule:
@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, alforja]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

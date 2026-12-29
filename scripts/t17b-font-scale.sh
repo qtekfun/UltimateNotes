@@ -13,7 +13,7 @@ if [ "$#" -ne 2 ] || { [ "$1" != -s ] && [ "$1" != -t ]; } || [ -z "$2" ]; then
   exit 2
 fi
 ADB=(adb "$1" "$2")
-PKG=com.qtekfun.ultimatenotes
+PKG=com.alforjadigital.ultimatenotes
 RUNNER="$PKG.test/$PKG.HiltTestRunner"
 
 ORIGINAL="$("${ADB[@]}" shell settings get system font_scale | tr -d '\r')"

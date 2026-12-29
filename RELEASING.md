@@ -83,7 +83,7 @@ Use the signed APK and a real Nextcloud with the Notes app. Use only a dedicated
 
 ## F-Droid
 
-`fdroid/com.qtekfun.ultimatenotes.yml` is the app's metadata as submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.qtekfun.ultimatenotes.yml`). It has no comments because fdroiddata's tools remove them. F-Droid builds each tagged version with JDK 21, like CI, checks that its APK matches ours (`Binaries`, `AllowedAPKSigningKeys`) and then publishes ours. The app declares no `AntiFeatures`: it only talks to the user's own server, so `NonFreeNet` does not apply.
+`fdroid/com.alforjadigital.ultimatenotes.yml` is the app's metadata as submitted to [fdroiddata](https://gitlab.com/fdroid/fdroiddata) (`metadata/com.alforjadigital.ultimatenotes.yml`). It has no comments because fdroiddata's tools remove them. F-Droid builds each tagged version with JDK 21, like CI, checks that its APK matches ours (`Binaries`, `AllowedAPKSigningKeys`) and then publishes ours. The app declares no `AntiFeatures`: it only talks to the user's own server, so `NonFreeNet` does not apply.
 
 Two fields are placeholders (`TODO-...`) until the key and the first tag exist:
 
@@ -96,14 +96,14 @@ Two fields are placeholders (`TODO-...`) until the key and the first tag exist:
 
 Only after the tag, the GitHub Release with the signed APK (`UltimateNotes-X.Y.Z.apk`) and the screenshots exist.
 
-1. Fork <https://gitlab.com/fdroid/fdroiddata> and clone your fork; create a branch `com.qtekfun.ultimatenotes`.
-2. Copy `fdroid/com.qtekfun.ultimatenotes.yml` to `metadata/com.qtekfun.ultimatenotes.yml` and fill in `commit` and `AllowedAPKSigningKeys`.
+1. Fork <https://gitlab.com/fdroid/fdroiddata> and clone your fork; create a branch `com.alforjadigital.ultimatenotes`.
+2. Copy `fdroid/com.alforjadigital.ultimatenotes.yml` to `metadata/com.alforjadigital.ultimatenotes.yml` and fill in `commit` and `AllowedAPKSigningKeys`.
 3. Check it, from the fdroiddata checkout (with [fdroidserver](https://gitlab.com/fdroid/fdroidserver) installed, or its Docker image `registry.gitlab.com/fdroid/docker-executable-fdroidserver`):
    ```sh
    fdroid readmeta
-   fdroid lint com.qtekfun.ultimatenotes
-   fdroid rewritemeta com.qtekfun.ultimatenotes   # must leave no diff
-   fdroid build -v -l com.qtekfun.ultimatenotes   # needs the build server setup; optional locally
+   fdroid lint com.alforjadigital.ultimatenotes
+   fdroid rewritemeta com.alforjadigital.ultimatenotes   # must leave no diff
+   fdroid build -v -l com.alforjadigital.ultimatenotes   # needs the build server setup; optional locally
    ```
 4. Commit (`New app: UltimateNotes`) and push the branch to your fork.
 5. Open a merge request to `fdroid/fdroiddata` with the project's MR template filled in (checklist included) and link the repository and the release.
