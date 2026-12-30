@@ -3,16 +3,11 @@
 
 # E2E of the sync stack against a real Nextcloud with the Notes app, which runs next to the job.
 # Not required for merge: it depends on the Nextcloud and Notes releases.
+# Not on pull requests either: next to the CI, two builds do not fit in the memory of the machine.
+# Run it by hand on the branch when data/ or sync/ change.
 name: E2E
 
 on:
-  pull_request:
-    paths:
-      - "app/src/main/java/com/alforjadigital/ultimatenotes/data/**"
-      - "app/src/main/java/com/alforjadigital/ultimatenotes/sync/**"
-      - "app/src/test/java/com/alforjadigital/ultimatenotes/e2e/**"
-      - "e2e/**"
-      - ".forgejo/workflows/e2e.yml"
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:

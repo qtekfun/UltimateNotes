@@ -296,8 +296,9 @@ afterEvaluate {
         group = "verification"
         description = "Runs the E2E suite against a real Nextcloud (see RELEASING.md)."
         dependsOn(unitTests.get().taskDependencies)
-        testClassesDirs = files(unitTests.map { it.testClassesDirs })
-        classpath = files(unitTests.map { it.classpath })
+        // get(), not map: a mapped task provider would bring the task itself and run every unit test first.
+        testClassesDirs = files(unitTests.get().testClassesDirs)
+        classpath = files(unitTests.get().classpath)
         useJUnitPlatform { includeTags("e2e") }
         outputs.upToDateWhen { false }
         testLogging { events("passed", "skipped", "failed") }

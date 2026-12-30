@@ -50,7 +50,7 @@ Releases are signed with the project's own key, and the builds are reproducible:
 
 ## E2E automated (real Nextcloud)
 
-`./gradlew e2eTest` drives the real `NotesClient` and sync engine (in-memory Room, two simulated clients) against a throwaway Nextcloud with the Notes app. Run it before every release; the **E2E** workflow also runs it nightly and on PRs that touch `data/` or `sync/` (not required for merge).
+`./gradlew e2eTest` drives the real `NotesClient` and sync engine (in-memory Room, two simulated clients) against a throwaway Nextcloud with the Notes app. Run it before every release; the **E2E** workflow also runs it nightly, and by hand on a branch that touches `data/` or `sync/` (not required for merge).
 
 ```sh
 docker compose -f e2e/docker-compose.yml up -d
