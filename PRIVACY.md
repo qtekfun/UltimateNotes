@@ -49,7 +49,7 @@ No storage, contacts, location, camera or microphone permission is requested. If
 
 ## Changes and contact
 
-If this policy changes, the change is recorded in the project's history. Questions: open an issue at https://github.com/qtekfun/UltimateNotes.
+If this policy changes, the change is recorded in the project's history. Questions: write to the address at <https://alforjadigital.com>.
 
 ---
 
