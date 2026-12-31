@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 UltimateNotes contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# E2E of the sync stack against a real Nextcloud with the Notes app, which runs next to the job.
+# Not required for merge: it depends on the Nextcloud and Notes releases.
+# Not on pull requests either: next to the CI, two builds do not fit in the memory of the machine.
+# Run it by hand on the branch when data/ or sync/ change.
+name: E2E
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+# The machine of the runners is small and shared: this wins over gradle.properties.
+env:
+  GRADLE_OPTS: >-
+    -Dorg.gradle.jvmargs=-Xmx1536m -Dorg.gradle.workers.max=2 -Dorg.gradle.daemon=false
+    -Dorg.gradle.project.kotlin.compiler.execution.strategy=in-process
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      nextcloud:
+        # The image of e2e/docker-compose.yml. Its admin is thrown away with the job.
+        image: nextcloud:33.0.9-apache
+        env:
+          SQLITE_DATABASE: nextcloud
+          NEXTCLOUD_ADMIN_USER: admin
+          NEXTCLOUD_ADMIN_PASSWORD: admin-e2e-only
+          NEXTCLOUD_TRUSTED_DOMAINS: nextcloud
+        # The job cannot run commands in this container: the image installs Notes by itself, in a hook.
+        cmd:
+          - bash
+          - -c
+          - |
+            hooks=/docker-entrypoint-hooks.d/post-installation
+            mkdir -p "$hooks"
+            printf '#!/bin/sh\nphp /var/www/html/occ app:install notes\n' > "$hooks/notes.sh"
+            chmod +x "$hooks/notes.sh"
+            exec /entrypoint.sh apache2-foreground
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: https://github.com/gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - uses: https://github.com/actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK
+        run: tools/ci/install-android-sdk.sh
+
+      - name: Wait for Nextcloud and create an app password
+        env:
+          NC_URL: http://nextcloud
+          E2E_CONTAINER: ""
+        run: |
+          e2e/setup.sh > "$RUNNER_TEMP/e2e-env"
+          # Keep the generated password out of the logs, then export it to the next steps.
+          while read -r _ assignment; do
+            [[ "$assignment" == NC_APP_PASSWORD=* ]] && echo "::add-mask::${assignment#*=}"
+            echo "$assignment" >> "$GITHUB_ENV"
+          done < <(grep '^export ' "$RUNNER_TEMP/e2e-env")
+
+      - name: E2E tests
+        env:
+          # Not localhost here, but just as disposable.
+          E2E_ALLOW_REMOTE: "1"
+        run: ./gradlew e2eTest
+
+      - name: Upload the reports
+        if: failure()
+        uses: https://code.forgejo.org/forgejo/upload-artifact@cb8afe72b42edc798abfb8fcb556cf660d894245 # v5
+        with:
+          name: e2e-reports
+          path: |
+            app/build/reports/tests/e2eTest/
+            app/build/test-results/e2eTest/
+          if-no-files-found: ignore
+          retention-days: 14

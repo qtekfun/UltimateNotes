@@ -7,7 +7,6 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-unset UN_KEYSTORE_FILE UN_KEYSTORE_PASSWORD UN_KEY_ALIAS UN_KEY_PASSWORD
 
 apk=app/build/outputs/apk/release/app-release-unsigned.apk
 

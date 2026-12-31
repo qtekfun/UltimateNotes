@@ -20,3 +20,6 @@ captures/
 
 # Claude Code local state
 .claude/
+
+# Python
+__pycache__/
