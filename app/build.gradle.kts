@@ -85,7 +85,11 @@ android {
 
     testOptions {
         // E2E tests (tag "e2e") need a real Nextcloud: only `./gradlew e2eTest` runs them.
-        unitTests.all { it.useJUnitPlatform { excludeTags("e2e") } }
+        unitTests.all {
+            it.useJUnitPlatform { excludeTags("e2e") }
+            // Only so that Java does not warn about sharing classes with a test agent loaded.
+            it.jvmArgs("-Xshare:off")
+        }
     }
 
     sourceSets {
