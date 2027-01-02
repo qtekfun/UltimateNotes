@@ -104,7 +104,7 @@ android {
         warningsAsErrors = true
         abortOnError = true
         checkReleaseBuilds = true
-        // Renovate owns version bumps; a new upstream release must not turn CI red.
+        // Dependabot owns version bumps; a new upstream release must not turn CI red.
         disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
     }
 
