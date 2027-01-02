@@ -92,11 +92,11 @@ Recordatorios/notificaciones, etiquetas propias, colores de nota, adjuntos e im�
 - Arranque a lista < 1 s con 5 000 notas (Room + paginación Paging 3 **solo si hace falta**).
 - Todo usable offline; la sync nunca bloquea la UI.
 - Contenido de notas no se registra en logs; `allowBackup=false` (se usa el backup propio).
-- Accesibilidad según CLAUDE.md. Cumple las reglas F-Droid de CLAUDE.md.
+- Accesibilidad según las reglas del proyecto. Cumple las reglas F-Droid.
 - Pruebas de integración contra servidor real solo con notas `[test]`.
 
 ## 11. Pruebas (prioridad alta: "se prueba todo muy muy bien")
-- Pirámide: unitarias (domain/data/sync, Kover 85% global y 100% en las piezas críticas de CLAUDE.md) → integración (Room en memoria, MockWebServer con respuestas reales de la API Notes, incluidos 304/412/401/404/5xx y paginación) → UI instrumentada en flujos clave (login, crear/editar/borrar, checklist, búsqueda inferior, hamburguesa/carpetas, bloqueo biométrico, exportar).
+- Pirámide: unitarias (domain/data/sync, Kover 85% global y 100% en las piezas críticas de las reglas del proyecto) → integración (Room en memoria, MockWebServer con respuestas reales de la API Notes, incluidos 304/412/401/404/5xx y paginación) → UI instrumentada en flujos clave (login, crear/editar/borrar, checklist, búsqueda inferior, hamburguesa/carpetas, bloqueo biométrico, exportar).
 - Propiedades: tests de ida y vuelta del Markdown con corpus real; test de convergencia de sync (secuencias aleatorias de ediciones offline/online en dos "dispositivos" simulados nunca pierden texto).
 - Pruebas manuales/E2E contra servidor Nextcloud real con notas `[test]` antes de cada release (checklist en `RELEASING.md`). CI opcional con Nextcloud en Docker (servicio) para E2E de la API.
 - Matriz mínima: API 31 (el mínimo) y la última estable; pantalla pequeña, fuente grande, modo oscuro/AMOLED, ES/EN, TalkBack.

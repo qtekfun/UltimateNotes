@@ -136,6 +136,7 @@ fun SettingsContent(
                     .heightIn(min = ROW_MIN_HEIGHT)
                     .padding(horizontal = 16.dp, vertical = 16.dp)
             )
+            SourceLink(Modifier.padding(start = 4.dp, bottom = 16.dp))
         }
     }
 }

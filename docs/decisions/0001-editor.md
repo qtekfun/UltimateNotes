@@ -55,7 +55,7 @@ opacos como texto monoespaciado). Se activa si el spike de T11 demuestra que `Ou
   `Opaque`. Solo **rangos sobre el texto original**; nunca reserializa.
 - Parser: commonmark-java con `IncludeSourceSpans.BLOCKS_AND_INLINES` + `task-list-items` + `gfm-strikethrough`.
   Todo nodo desconocido (tabla, HTML, código vallado, imagen...) → `Opaque`. Parser de checklists propio por línea
-  (`^\s*[-*+] \[( |x|X)\] `), 100% de cobertura (CLAUDE.md).
+  (`^\s*[-*+] \[( |x|X)\] `), 100% de cobertura.
 - Operaciones puras `String -> EditResult(text, selection)`: `toggleChecklist`, `toggleInline(Bold|Italic|Strike|Code)`,
   `setBlock(Heading(n)|Quote|List|Checklist)`, `continueList` (Enter en lista/checklist), `deriveTitle`.
 - Tests de ida y vuelta sobre corpus real: `analyze` no modifica el texto; aplicar y deshacer una operación = identidad;
@@ -78,7 +78,7 @@ opacos como texto monoespaciado). Se activa si el spike de T11 demuestra que `Ou
 - Versión mínima de Compose Foundation con `addStyle` en `OutputTransformation` (fijarla en T01/T11).
 - commonmark-java en Android es "best effort": probar en dispositivo en T11. Sin dependencia, el equivalente es un
   escáner de líneas propio con el mismo contrato `Segment`.
-- Dependencia nueva: confirmar con el usuario antes de añadirla (CLAUDE.md).
+- Dependencia nueva: confirmar con el usuario antes de añadirla.
 
 ## Resultado del spike de T11 (2026-10-04)
 Sin dispositivo ni emulador: lo verificado aquí es API (bytecode de `foundation-android` 1.12.1, compilación) y

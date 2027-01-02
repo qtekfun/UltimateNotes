@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 UltimateNotes contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Maven group prefixes that must never appear in the runtime classpath (F-Droid rules in CLAUDE.md:
+# Maven group prefixes that must never appear in the runtime classpath (F-Droid rules:
 # no Google Play Services, Firebase, crash reporters, analytics or other proprietary SDKs).
 # Read by the `checkForbiddenDependencies` Gradle task and by the PolicyFilesTest unit test.
 com.google.android.gms

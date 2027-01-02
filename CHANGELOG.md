@@ -9,6 +9,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- A link to the source code, in Settings. The code is public again.
+
 ## [0.1.0] - 2026-12-30
 
 It gathers everything of the release candidates of 0.1.0.
