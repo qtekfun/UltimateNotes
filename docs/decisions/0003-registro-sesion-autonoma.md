@@ -58,4 +58,3 @@ con `git revert` del PR indicado.
   (coordenadas ajustadas a un móvil).
 - Sin validar en dispositivo: IME real, casillas, TalkBack, biometría, SAF, sync contra un
   servidor real (solo `FakeNotesServer` en JVM).
-- Los worktrees de agentes viven en `.claude/` (no ignorado en git).

@@ -21,7 +21,7 @@ import org.junit.Test
 
 /**
  * Compiled by `check`, run on a device (T17b): the main screen's controls can be found by a screen
- * reader (they have a content description) and have a touch target of at least 48 dp (CLAUDE.md).
+ * reader (they have a content description) and have a touch target of at least 48 dp.
  */
 class AccessibilityTest {
     @get:Rule
