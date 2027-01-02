@@ -11,12 +11,15 @@ SPDX-License-Identifier: GPL-3.0-or-later
 
 **Your Nextcloud Notes, the Apple Notes way, offline first.**
 
-[![CI](https://github.com/qtekfun/UltimateNotes/actions/workflows/ci.yml/badge.svg)](https://github.com/qtekfun/UltimateNotes/actions/workflows/ci.yml)
+[![CI](https://github.com/alforjadigital/UltimateNotes/actions/workflows/ci.yml/badge.svg)](https://github.com/alforjadigital/UltimateNotes/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/alforjadigital/UltimateNotes?sort=semver)](https://github.com/alforjadigital/UltimateNotes/releases/latest)
 [![License: GPL v3+](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 [![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=white)](#requirements)
 
-[<img src="https://img.shields.io/badge/Get%20it%20on-GitHub-181717?style=for-the-badge&logo=github" alt="Get it on GitHub" height="40">](https://github.com/qtekfun/UltimateNotes/releases)
-<!-- The F-Droid badge goes next to this one once the app is published there. -->
+<p align="center">
+  <a href="https://github.com/alforjadigital/UltimateNotes/releases/latest"><img src="https://raw.githubusercontent.com/rubenpgrady/get-it-on-github/refs/heads/main/get-it-on-github.png" alt="Get it on GitHub" height="80"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/alforjadigital/UltimateNotes"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
+</p>
 
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_list.png" alt="The note list with pinned notes, previews and folders" width="23%">&nbsp;
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_editor.png" alt="The editor, with a checklist and the formatting bar" width="23%">&nbsp;
@@ -28,8 +31,6 @@ SPDX-License-Identifier: GPL-3.0-or-later
 A modern, offline-first Android client for [Nextcloud Notes](https://apps.nextcloud.com/apps/notes): folders, a chronological list with previews, a WYSIWYG editor that saves plain Markdown, checklists and search. It keeps working without a connection and syncs when it can.
 
 Free software (GPL-3.0-or-later), with no Google services, no ads and no telemetry. Built for [F-Droid](https://f-droid.org).
-
-> Status: pre-release.
 
 ## Features
 
@@ -51,7 +52,7 @@ It needs a Nextcloud server with the **Notes** app installed. Not included: remi
 ## Install
 
 - **F-Droid**: not published yet. This section will link to it once the app is accepted.
-- **GitHub Releases**: download the signed APK from [Releases](https://github.com/qtekfun/UltimateNotes/releases). Release candidates (`-rc.N`) are marked as pre-releases and are not offered on F-Droid. The APK is signed with the project's own key and the build is reproducible, so updating between GitHub and F-Droid works.
+- **Signed APK**: from [GitHub Releases](https://github.com/alforjadigital/UltimateNotes/releases/latest). It is signed with the project's own key and the build is reproducible, so updating between this APK and F-Droid works.
 
 ## Requirements
 
@@ -77,13 +78,13 @@ Release and F-Droid steps are in [`RELEASING.md`](RELEASING.md).
 
 ## Sister apps
 
-[UltimateTasks](https://github.com/qtekfun/UltimateTasks) (Nextcloud Tasks) and [UltimateDeck](https://github.com/qtekfun/UltimateDeck) (Nextcloud Deck), built the same way.
+[UltimateTasks](https://github.com/alforjadigital/UltimateTasks) (Nextcloud Tasks) and [UltimateDeck](https://github.com/alforjadigital/UltimateDeck) (Nextcloud Deck), built the same way.
 
 ## En español
 
 Cliente de notas moderno para **Nextcloud Notes**, con la experiencia de Apple Notes y sin conexión primero: carpetas, editor WYSIWYG que guarda Markdown, checklists, favoritas, búsqueda sin conexión, widget, bloqueo biométrico, exportación a Markdown y PDF y copia de seguridad cifrada. Software libre (GPL-3.0-or-later), sin servicios de Google, sin anuncios y sin telemetría.
 
-- **Instalar**: F-Droid cuando se publique; mientras tanto, el APK firmado de [GitHub Releases](https://github.com/qtekfun/UltimateNotes/releases).
+- **Instalar**: F-Droid cuando se publique; mientras tanto, el APK firmado de [GitHub Releases](https://github.com/alforjadigital/UltimateNotes/releases/latest).
 - **Requisitos**: Android 12 o superior y un servidor Nextcloud con la app Notes.
 - **Compilar**: `./gradlew assembleDebug` y `./gradlew check` (JDK 21 y Android SDK).
 - Documentación: [`PRIVACY.md`](PRIVACY.md), [`SPEC.md`](SPEC.md), [`PLAN.md`](PLAN.md).
