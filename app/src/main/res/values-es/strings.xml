@@ -211,4 +211,5 @@
         <item quantity="other">%d notas</item>
     </plurals>
     <string name="launcher_name">Notas</string>
+    <string name="source_code">Código fuente</string>
 </resources>
